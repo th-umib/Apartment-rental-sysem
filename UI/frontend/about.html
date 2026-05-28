@@ -4,237 +4,393 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SmartApart | About</title>
-  <link rel="stylesheet" href="./css/style.css" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+
+  <style>
+    .about-section {
+      padding: 80px 0;
+      background: var(--off-white);
+    }
+
+    .about-side-card {
+      height: fit-content;
+    }
+
+    .about-stats-section {
+      padding: 0 0 80px;
+      background: var(--off-white);
+    }
+
+    .about-stats-box {
+      width: 88%;
+      max-width: 1260px;
+      margin: 0 auto;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      border-radius: var(--radius-xl);
+      padding: 44px;
+      box-shadow: var(--shadow-lg);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-stats-box::before {
+      content: "";
+      position: absolute;
+      top: -80px;
+      right: -80px;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(26,110,245,0.35), transparent 70%);
+      border-radius: 50%;
+    }
+
+    .about-stat {
+      position: relative;
+      z-index: 1;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      text-align: center;
+      backdrop-filter: blur(8px);
+    }
+
+    .about-stat h3 {
+      font-family: var(--font-display);
+      color: #fff;
+      font-size: 38px;
+      margin-bottom: 6px;
+    }
+
+    .about-stat p {
+      color: rgba(200,218,255,0.78);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .about-value-card {
+      cursor: default;
+    }
+
+    @media (max-width: 1000px) {
+      .about-stats-box {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .about-stats-box {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
+
 <body>
-  <header class="site-header">
+
+  <div class="top-message-box" id="topMsg"></div>
+
+  <!-- ======= HEADER ======= -->
+  <header class="site-header" id="siteHeader">
     <a href="index.html" class="site-brand">
       <div class="site-brand-box">🏢</div>
-      <span class="site-brand-text">SmartApart</span>
+      <span class="site-brand-text">Smart<em>Apart</em></span>
     </a>
 
-   <nav class="site-nav">
-  <a href="/" class="site-nav-btn">Home</a>
-  <a href="/apartments" class="site-nav-btn">Apartments</a>
-  <a href="/map" class="site-nav-btn">Map</a>
-  <a href="/agents" class="site-nav-btn">Agents</a>
-  <a href="/pricing" class="site-nav-btn">Pricing</a>
-  <a href="/blog" class="site-nav-btn">Blog</a>
-  <a href="/about" class="site-nav-btn">About</a>
-  <a href="/bookings" class="site-nav-btn">Bookings</a>
-  <a href="/inquiries" class="site-nav-btn">Inquiries</a>
-  <a href="/admin" class="site-nav-btn active">Admin</a>
-</nav>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="site-nav" id="siteNav">
+      <a href="index.html" class="site-nav-btn">Home</a>
+      <a href="apartments.html" class="site-nav-btn">Apartments</a>
+      <a href="map.html" class="site-nav-btn">Map</a>
+      <a href="agents.html" class="site-nav-btn">Agents</a>
+      <a href="pricing.html" class="site-nav-btn">Pricing</a>
+      <a href="blog.html" class="site-nav-btn">Blog</a>
+      <a href="about.html" class="site-nav-btn active">About</a>
+      <a href="bookings.html" class="site-nav-btn">Bookings</a>
+      <a href="inquiries.html" class="site-nav-btn">Inquiries</a>
+      <a href="admin-login.html" class="site-nav-btn admin-btn">Admin</a>
+    </nav>
   </header>
 
-  <main>
-    <section class="page-hero small-hero">
-      <div class="container">
-        <span class="section-tag">ABOUT SMARTAPART</span>
-        <h1>A smarter way to manage apartment rentals</h1>
+  <!-- ======= PAGE HERO ======= -->
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">About SmartApart</span>
+      <h1>A Smarter Way to Manage <em>Apartment Rentals</em></h1>
+      <p>
+        SmartApart is a web application created to make apartment renting and apartment
+        management easier, more organized and more professional.
+      </p>
+    </div>
+  </section>
+
+  <!-- ======= ABOUT MAIN SECTION ======= -->
+  <section class="about-section">
+    <div class="about-layout">
+
+      <div class="about-main-card">
+        <span class="section-eyebrow">Project Purpose</span>
+        <h2>Why This Project Was Created</h2>
+
         <p>
-          SmartApart is an apartment rental management system built to connect users with available apartments and help admins manage listings more efficiently.
+          SmartApart is an apartment rental system that allows users to view available apartments,
+          compare information, check locations, understand prices and contact the team through inquiries.
+        </p>
+
+        <p>
+          The project also includes an administrator side, where apartment data can be managed through
+          a protected admin panel. This makes the system more practical because it is not only a static
+          website, but a platform that connects frontend pages with backend data.
+        </p>
+
+        <div class="about-highlight">
+          <strong>Main Goal:</strong>
+          The main goal of this project is to create a functional, organized and user-friendly
+          apartment rental system that supports both normal users and the administrator.
+        </div>
+
+        <p>
+          During the development of this project, the focus was on improving the design, navigation,
+          responsiveness, user experience and the basic CRUD logic needed for apartment management.
         </p>
       </div>
-    </section>
 
-    <section class="section">
-      <div class="container about-layout">
-        <div class="about-main-card">
-          <span class="section-tag">PROJECT PURPOSE</span>
-          <h2>Why SmartApart was created</h2>
+      <div class="about-side-card">
+        <h3>Project Features</h3>
+
+        <ul>
+          <li>🏠 Apartment listings</li>
+          <li>📍 Location and map page</li>
+          <li>💶 Pricing categories</li>
+          <li>💬 User inquiries</li>
+          <li>📅 Booking information</li>
+          <li>🔐 Admin login</li>
+          <li>⚙️ Apartment management</li>
+          <li>📱 Responsive navigation</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======= ABOUT STATS ======= -->
+  <section class="about-stats-section">
+    <div class="about-stats-box">
+      <div class="about-stat">
+        <h3>10+</h3>
+        <p>Frontend Pages</p>
+      </div>
+
+      <div class="about-stat">
+        <h3>4</h3>
+        <p>Main User Actions</p>
+      </div>
+
+      <div class="about-stat">
+        <h3>CRUD</h3>
+        <p>Admin Functionality</p>
+      </div>
+
+      <div class="about-stat">
+        <h3>100%</h3>
+        <p>Responsive Focus</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= VALUES ======= -->
+  <section class="about-section">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-eyebrow">What SmartApart Offers</div>
+        <h2 class="section-h2">Built Around <em>User Needs</em></h2>
+        <p>
+          The project was structured to make apartment searching clearer, faster and easier to manage.
+        </p>
+      </div>
+    </div>
+
+    <div class="about-values-grid">
+      <div class="about-value-card">
+        <div class="about-value-icon">🔍</div>
+        <h3>Easy Search</h3>
+        <p>Users can explore apartments and move between pages through clear navigation.</p>
+      </div>
+
+      <div class="about-value-card">
+        <div class="about-value-icon">📍</div>
+        <h3>Location Awareness</h3>
+        <p>The map page helps users understand where apartment options are located.</p>
+      </div>
+
+      <div class="about-value-card">
+        <div class="about-value-icon">💬</div>
+        <h3>Direct Inquiries</h3>
+        <p>Users can contact the team and ask questions about availability or apartment details.</p>
+      </div>
+
+      <div class="about-value-card">
+        <div class="about-value-icon">🔐</div>
+        <h3>Admin Control</h3>
+        <p>The admin panel supports apartment management and helps keep the data updated.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= CTA BANNER ======= -->
+  <section class="section-cta-banner">
+    <div class="container">
+      <div class="cta-banner">
+        <div class="cta-banner-content">
+          <h2>Ready to Explore <em>SmartApart?</em></h2>
           <p>
-            The purpose of SmartApart is to make apartment searching, booking, and management more organized. Instead of keeping apartment data in an unclear way, the system provides a structured platform where listings, prices, availability, bookings, and inquiries can be handled from one place.
+            Start from apartment listings, check locations, compare prices and send an inquiry
+            when you find a place that fits your needs.
           </p>
 
-          <p>
-            The project includes a public side for users and an admin side for managing apartment data. Users can browse apartments, check city, address, price, and availability, while the admin can add, edit, update, and delete apartment listings.
-          </p>
-
-          <div class="about-highlight">
-            <strong>Main idea:</strong>
-            Public users can explore apartments and send requests, while admin users manage the system from a dedicated panel.
+          <div class="cta-banner-actions">
+            <a href="apartments.html" class="btn btn-primary-lg">View Apartments</a>
+            <a href="inquiries.html" class="btn btn-ghost-lg">Send Inquiry</a>
           </div>
         </div>
 
-        <div class="about-side-card">
-          <h3>System Focus</h3>
+        <div class="cta-banner-visual">
+          <div class="cta-float-card">
+            <div class="cta-float-row">
+              <span class="cta-float-icon">🏢</span>
+              <div>
+                <strong>SmartApart</strong>
+                <span>Rental management</span>
+              </div>
+              <em>2026</em>
+            </div>
+          </div>
+
+          <div class="cta-float-card cta-float-card-sm">
+            <div class="cta-float-row">
+              <span class="cta-float-icon">✓</span>
+              <div>
+                <strong>User Friendly</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= FOOTER ======= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col footer-brand-col">
+          <div class="footer-brand">
+            <div class="site-brand-box">🏢</div>
+            <span class="site-brand-text">Smart<em>Apart</em></span>
+          </div>
+
+          <p>Kosovo's most trusted apartment rental platform. Modern homes, transparent pricing, real support.</p>
+
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook">f</a>
+            <a href="#" aria-label="Instagram">in</a>
+            <a href="#" aria-label="Twitter">𝕏</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Platform</h4>
           <ul>
-            <li>Apartment listings</li>
-            <li>Booking management</li>
-            <li>User inquiries</li>
-            <li>Admin dashboard</li>
-            <li>Responsive design</li>
-            <li>Clear feedback messages</li>
+            <li><a href="apartments.html">Apartments</a></li>
+            <li><a href="map.html">Map View</a></li>
+            <li><a href="pricing.html">Pricing Plans</a></li>
+            <li><a href="bookings.html">Bookings</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="agents.html">Our Agents</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="inquiries.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Cookie Policy</a></li>
           </ul>
         </div>
       </div>
-    </section>
 
-    <section class="section about-values-section">
-      <div class="container">
-        <div class="section-header center">
-          <span class="section-tag">PROJECT STRENGTHS</span>
-          <h2>What makes the system stronger</h2>
-          <p>
-            The project was improved to look more realistic, professional, and ready for demo presentation.
-          </p>
-        </div>
-
-        <div class="about-values-grid">
-          <article class="about-value-card">
-            <div class="about-value-icon">🧭</div>
-            <h3>Clear Navigation</h3>
-            <p>
-              Users can move through Home, Apartments, Map, Agents, Pricing, Blog, About, Bookings, and Inquiries.
-            </p>
-          </article>
-
-          <article class="about-value-card">
-            <div class="about-value-icon">🔐</div>
-            <h3>Admin Control</h3>
-            <p>
-              The admin area is planned to be protected with login, so management actions are separated from public users.
-            </p>
-          </article>
-
-          <article class="about-value-card">
-            <div class="about-value-icon">✅</div>
-            <h3>Feedback Messages</h3>
-            <p>
-              Add, edit, update, and delete actions show clear success or error messages for a better user experience.
-            </p>
-          </article>
-
-          <article class="about-value-card">
-            <div class="about-value-icon">📱</div>
-            <h3>Responsive Layout</h3>
-            <p>
-              Pages are designed to work better on desktop and mobile screens.
-            </p>
-          </article>
-        </div>
+      <div class="footer-bottom">
+        <p>© 2026 SmartApart. All rights reserved.</p>
+        <p>Built with ❤ in Kosovo</p>
       </div>
-    </section>
-
-    <section class="section-dark">
-      <div class="container about-demo-flow">
-        <div>
-          <span class="section-tag">DEMO FLOW</span>
-          <h2>How the project should be presented</h2>
-          <p>
-            Start from the public side, show apartment browsing, then move to admin management and demonstrate add, edit, update, and delete actions.
-          </p>
-        </div>
-
-        <div class="about-flow-steps">
-          <span>Home</span>
-          <span>Apartments</span>
-          <span>Inquiry</span>
-          <span>Admin</span>
-          <span>Manage</span>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="container footer-bottom">
-      <p>© 2026 SmartApart. All rights reserved.</p>
-      <p>Apartment Rental Management System</p>
     </div>
   </footer>
+
   <script>
-  document.addEventListener("DOMContentLoaded", function () {
-    const menuButtons = document.querySelectorAll(
-      ".menu-btn, .hamburger, .hamburger-btn, .mobile-menu-btn, #menuBtn, #hamburgerBtn"
-    );
+    // ---- HEADER SCROLL ----
+    const header = document.getElementById("siteHeader");
 
-    const menus = document.querySelectorAll(
-      ".mobile-menu, .nav-menu, .nav-links, .sidebar-menu, #mobileMenu, #navMenu"
-    );
+    window.addEventListener("scroll", () => {
+      header.classList.toggle("scrolled", window.scrollY > 60);
+    });
 
-    const menuLinks = document.querySelectorAll(
-      ".mobile-menu a, .nav-menu a, .nav-links a, .sidebar-menu a, #mobileMenu a, #navMenu a"
-    );
+    // ---- HAMBURGER MENU ----
+    const ham = document.getElementById("hamburger");
+    const nav = document.getElementById("siteNav");
 
-    function openMenu() {
-      menus.forEach(function (menu) {
-        menu.classList.add("active");
-        menu.classList.add("open");
-        menu.classList.add("show");
-      });
+    ham.addEventListener("click", () => {
+      ham.classList.toggle("open");
+      nav.classList.toggle("open");
+      document.body.classList.toggle("menu-open");
+    });
 
-      document.body.classList.add("menu-open");
+    // ---- MESSAGE BOX ----
+    function showMsg(text, type = "success") {
+      const box = document.getElementById("topMsg");
+      box.textContent = text;
+      box.className = `top-message-box show ${type}`;
+
+      setTimeout(() => {
+        box.className = "top-message-box";
+      }, 4000);
     }
 
-    function closeMenu() {
-      menus.forEach(function (menu) {
-        menu.classList.remove("active");
-        menu.classList.remove("open");
-        menu.classList.remove("show");
-      });
-
-      document.body.classList.remove("menu-open");
-    }
-
-    menuButtons.forEach(function (button) {
-      button.addEventListener("click", function (event) {
-        event.stopPropagation();
-
-        let isOpen = false;
-
-        menus.forEach(function (menu) {
-          if (
-            menu.classList.contains("active") ||
-            menu.classList.contains("open") ||
-            menu.classList.contains("show")
-          ) {
-            isOpen = true;
-          }
-        });
-
-        if (isOpen) {
-          closeMenu();
-        } else {
-          openMenu();
+    // ---- REVEAL ANIMATION ----
+    const revealObs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add("revealed");
+          revealObs.unobserve(e.target);
         }
       });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll(".about-main-card, .about-side-card, .about-stat, .about-value-card, .cta-banner").forEach(el => {
+      el.classList.add("reveal-item");
+      revealObs.observe(el);
     });
+  </script>
 
-    menuLinks.forEach(function (link) {
-      link.addEventListener("click", function () {
-        closeMenu();
-      });
-    });
-
-    document.addEventListener("click", function (event) {
-      let clickedInsideMenu = false;
-      let clickedMenuButton = false;
-
-      menus.forEach(function (menu) {
-        if (menu.contains(event.target)) {
-          clickedInsideMenu = true;
-        }
-      });
-
-      menuButtons.forEach(function (button) {
-        if (button.contains(event.target)) {
-          clickedMenuButton = true;
-        }
-      });
-
-      if (!clickedInsideMenu && !clickedMenuButton) {
-        closeMenu();
-      }
-    });
-
-    document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape") {
-        closeMenu();
-      }
-    });
-  });
-</script>
 </body>
 </html>

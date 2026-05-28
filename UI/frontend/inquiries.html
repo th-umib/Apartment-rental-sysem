@@ -3,63 +3,357 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SmartApart | Bookings</title>
-  <link rel="icon" href="./assets/favicon.png?v=3" type="image/png" />
-  <link rel="shortcut icon" href="./assets/favicon.png?v=3" type="image/png" />
-  <link rel="stylesheet" href="./css/style.css" />
+  <title>SmartApart | Inquiries</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+
+  <style>
+    .inquiries-section {
+      padding: 80px 0;
+      background: var(--off-white);
+    }
+
+    .inquiries-layout {
+      width: 88%;
+      max-width: 1260px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .inquiry-form-card,
+    .inquiry-info-card {
+      background: #fff;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-xl);
+      padding: 38px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .inquiry-form-card::before,
+    .inquiry-info-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue), #4fa3ff);
+    }
+
+    .inquiry-form-card h2,
+    .inquiry-info-card h2 {
+      font-family: var(--font-display);
+      font-size: 34px;
+      color: var(--navy);
+      margin-bottom: 12px;
+      line-height: 1.15;
+    }
+
+    .inquiry-form-card > p,
+    .inquiry-info-card > p {
+      color: var(--gray-600);
+      font-size: 16px;
+      line-height: 1.8;
+      margin-bottom: 28px;
+    }
+
+    .inquiry-form {
+      display: grid;
+      gap: 18px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .clear-btn {
+      background: transparent;
+      color: var(--navy);
+      border: 2px solid var(--gray-200);
+      padding: 13px 26px;
+      font-size: 15px;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .clear-btn:hover {
+      border-color: var(--navy);
+      background: var(--navy);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    #messageBox {
+      margin-top: 18px;
+      padding: 15px 18px;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      font-size: 14px;
+      display: none;
+    }
+
+    #messageBox.success,
+    #messageBox.success-message,
+    #messageBox.successful {
+      display: block;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+
+    #messageBox.error,
+    #messageBox.error-message {
+      display: block;
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+
+    .inquiry-info-list {
+      display: grid;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .inquiry-info-item {
+      background: var(--gray-100);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      transition: var(--transition);
+    }
+
+    .inquiry-info-item:hover {
+      background: var(--blue-soft);
+      border-color: rgba(26,110,245,0.2);
+      transform: translateY(-2px);
+    }
+
+    .inquiry-info-item h3 {
+      color: var(--navy);
+      font-size: 16px;
+      margin-bottom: 4px;
+      font-weight: 800;
+    }
+
+    .inquiry-info-item p {
+      color: var(--gray-600);
+      font-size: 14px;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .contact-mini-box {
+      background: linear-gradient(135deg, var(--navy), var(--navy-light));
+      color: #fff;
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-top: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-mini-box::before {
+      content: "";
+      position: absolute;
+      top: -70px;
+      right: -70px;
+      width: 180px;
+      height: 180px;
+      background: radial-gradient(circle, rgba(26,110,245,0.35), transparent 70%);
+      border-radius: 50%;
+    }
+
+    .contact-mini-box h3,
+    .contact-mini-box p {
+      position: relative;
+      z-index: 1;
+    }
+
+    .contact-mini-box h3 {
+      font-family: var(--font-display);
+      font-size: 24px;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+
+    .contact-mini-box p {
+      color: rgba(200,218,255,0.8);
+      font-size: 14px;
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    .inquiry-faq-section {
+      padding: 0 0 80px;
+      background: var(--off-white);
+    }
+
+    .inquiry-faq-grid {
+      width: 88%;
+      max-width: 1260px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .inquiry-faq-card {
+      background: #fff;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .inquiry-faq-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue), #4fa3ff);
+    }
+
+    .inquiry-faq-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .inquiry-faq-card h3 {
+      font-family: var(--font-display);
+      font-size: 22px;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .inquiry-faq-card p {
+      color: var(--gray-600);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 1000px) {
+      .inquiries-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .inquiry-faq-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .inquiry-form-card,
+      .inquiry-info-card {
+        padding: 28px;
+      }
+    }
+  </style>
 </head>
+
 <body>
-  <header class="site-header">
+
+  <div class="top-message-box" id="topMsg"></div>
+
+  <!-- ======= HEADER ======= -->
+  <header class="site-header" id="siteHeader">
     <a href="index.html" class="site-brand">
       <div class="site-brand-box">🏢</div>
-      <span class="site-brand-text">SmartApart</span>
+      <span class="site-brand-text">Smart<em>Apart</em></span>
     </a>
 
-  <nav class="site-nav">
-  <a href="/" class="site-nav-btn">Home</a>
-  <a href="/apartments" class="site-nav-btn">Apartments</a>
-  <a href="/map" class="site-nav-btn">Map</a>
-  <a href="/agents" class="site-nav-btn">Agents</a>
-  <a href="/pricing" class="site-nav-btn">Pricing</a>
-  <a href="/blog" class="site-nav-btn">Blog</a>
-  <a href="/about" class="site-nav-btn">About</a>
-  <a href="/bookings" class="site-nav-btn">Bookings</a>
-  <a href="/inquiries" class="site-nav-btn active">Inquiries</a>
- 
-  <a href="admin-login.html" class="site-nav-btn">Admin</a>
-</nav>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="site-nav" id="siteNav">
+      <a href="index.html" class="site-nav-btn">Home</a>
+      <a href="apartments.html" class="site-nav-btn">Apartments</a>
+      <a href="map.html" class="site-nav-btn">Map</a>
+      <a href="agents.html" class="site-nav-btn">Agents</a>
+      <a href="pricing.html" class="site-nav-btn">Pricing</a>
+      <a href="blog.html" class="site-nav-btn">Blog</a>
+      <a href="about.html" class="site-nav-btn">About</a>
+      <a href="bookings.html" class="site-nav-btn">Bookings</a>
+      <a href="inquiries.html" class="site-nav-btn active">Inquiries</a>
+      <a href="admin-login.html" class="site-nav-btn admin-btn">Admin</a>
+    </nav>
   </header>
 
-  <section class="page-hero small-hero">
+  <!-- ======= PAGE HERO ======= -->
+  <section class="page-hero">
     <div class="container">
-      <h1>Send an Inquiry</h1>
+      <span class="eyebrow">Contact & Inquiries</span>
+      <h1>Ask About Apartments, Prices or <em>Availability</em></h1>
       <p>
-        Contact us for apartment availability, pricing, details, or any other questions.
+        Send us your message and our team will help you with apartment details,
+        booking questions, location preferences or price information.
       </p>
     </div>
   </section>
 
-  <section class="section">
-    <div class="container contact-grid">
-      <div class="card form-section-modern">
-        <div class="section-header">
-          <span class="section-tag">CONTACT US</span>
-          <h2>We’d love to hear from you</h2>
-          <p>
-            Fill out the form below and our team will get back to you as soon as possible.
-          </p>
-        </div>
+  <!-- ======= INQUIRY FORM ======= -->
+  <section class="inquiries-section">
+    <div class="inquiries-layout">
 
-        <form id="inquiry-form" class="modern-form">
-          <div class="form-grid-modern">
+      <div class="inquiry-form-card">
+        <h2>Send an Inquiry</h2>
+        <p>
+          Fill out the form below and our team will get back to you as soon as possible.
+          Please include the apartment, city or budget you are interested in.
+        </p>
+
+        <form id="inquiryForm" class="inquiry-form">
+          <div class="form-row">
             <div class="form-group">
-              <label for="name">Full Name</label>
-              <input type="text" id="name" name="name" placeholder="Enter your full name" required />
+              <label for="fullName">Full Name</label>
+              <input
+                type="text"
+                id="fullName"
+                name="fullName"
+                placeholder="Enter your full name"
+                required
+              />
             </div>
 
             <div class="form-group">
               <label for="email">Email Address</label>
-              <input type="email" id="email" name="email" placeholder="Enter your email" required />
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Enter your email address"
+                required
+              />
             </div>
           </div>
 
@@ -68,145 +362,249 @@
             <textarea
               id="message"
               name="message"
-              placeholder="Write your inquiry here..."
+              placeholder="Write your message here..."
               required
             ></textarea>
           </div>
 
           <div class="form-actions">
             <button type="submit" class="btn btn-primary">Send Inquiry</button>
-            <button type="reset" class="btn btn-secondary-outline">Clear Form</button>
+            <button type="reset" class="clear-btn">Clear Form</button>
           </div>
 
-          <p id="inquiry-message" class="auth-message"></p>
+          <div id="messageBox"></div>
         </form>
       </div>
 
-      <div class="card contact-info-card">
-        <h2>Contact Information</h2>
+      <div class="inquiry-info-card">
+        <h2>How We Can Help</h2>
+        <p>
+          You can contact us for apartment details, booking requests, location recommendations
+          and price comparisons.
+        </p>
 
-        <div class="contact-info-list">
-          <div class="contact-info-item">
-            <h4>Email</h4>
-            <p>support@smartapart.com</p>
+        <div class="inquiry-info-list">
+          <div class="inquiry-info-item">
+            <h3>🏠 Apartment Details</h3>
+            <p>Ask about size, rooms, price, address, availability or apartment conditions.</p>
           </div>
 
-          <div class="contact-info-item">
-            <h4>Phone</h4>
-            <p>+383 44 123 456</p>
+          <div class="inquiry-info-item">
+            <h3>📅 Booking Requests</h3>
+            <p>Request a viewing or ask if a specific apartment is available for booking.</p>
           </div>
 
-          <div class="contact-info-item">
-            <h4>Office</h4>
-            <p>Prishtina, Kosovo</p>
+          <div class="inquiry-info-item">
+            <h3>📍 Location Advice</h3>
+            <p>Tell us your preferred city or area and we can guide you to better options.</p>
           </div>
 
-          <div class="contact-info-item">
-            <h4>Working Hours</h4>
-            <p>Monday - Friday, 09:00 - 17:00</p>
+          <div class="inquiry-info-item">
+            <h3>💶 Budget Support</h3>
+            <p>Share your monthly budget and we can recommend a suitable apartment category.</p>
           </div>
         </div>
+
+        <div class="contact-mini-box">
+          <h3>Fast Response</h3>
+          <p>
+            In a real system, this inquiry would be stored in the backend and reviewed by the admin or agent.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======= FAQ SECTION ======= -->
+  <section class="inquiry-faq-section">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-eyebrow">Before You Send</div>
+        <h2 class="section-h2">Useful <em>Inquiry Tips</em></h2>
+        <p>These details help the team understand your request faster and more clearly.</p>
+      </div>
+    </div>
+
+    <div class="inquiry-faq-grid">
+      <div class="inquiry-faq-card">
+        <h3>Mention the City</h3>
+        <p>
+          Include the city or neighborhood you prefer, for example Pristina, Mitrovica, Peja or Prizren.
+        </p>
+      </div>
+
+      <div class="inquiry-faq-card">
+        <h3>Mention Your Budget</h3>
+        <p>
+          Add your monthly budget so the team can recommend realistic apartment options.
+        </p>
+      </div>
+
+      <div class="inquiry-faq-card">
+        <h3>Mention Your Needs</h3>
+        <p>
+          Tell us how many rooms you need, whether you are a student, family or professional.
+        </p>
       </div>
     </div>
   </section>
 
-  <footer class="main-footer">
-    <p>&copy; 2026 SmartApart. All rights reserved.</p>
+  <!-- ======= CTA BANNER ======= -->
+  <section class="section-cta-banner">
+    <div class="container">
+      <div class="cta-banner">
+        <div class="cta-banner-content">
+          <h2>Still Searching for <em>the Right Apartment?</em></h2>
+          <p>
+            Browse available apartments first or send us an inquiry and our team will guide you.
+          </p>
+
+          <div class="cta-banner-actions">
+            <a href="apartments.html" class="btn btn-primary-lg">Browse Apartments</a>
+            <a href="bookings.html" class="btn btn-ghost-lg">View Booking Info</a>
+          </div>
+        </div>
+
+        <div class="cta-banner-visual">
+          <div class="cta-float-card">
+            <div class="cta-float-row">
+              <span class="cta-float-icon">💬</span>
+              <div>
+                <strong>Inquiry Support</strong>
+                <span>Questions answered</span>
+              </div>
+              <em>24h</em>
+            </div>
+          </div>
+
+          <div class="cta-float-card cta-float-card-sm">
+            <div class="cta-float-row">
+              <span class="cta-float-icon">✓</span>
+              <div>
+                <strong>Direct Contact</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= FOOTER ======= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col footer-brand-col">
+          <div class="footer-brand">
+            <div class="site-brand-box">🏢</div>
+            <span class="site-brand-text">Smart<em>Apart</em></span>
+          </div>
+
+          <p>Kosovo's most trusted apartment rental platform. Modern homes, transparent pricing, real support.</p>
+
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook">f</a>
+            <a href="#" aria-label="Instagram">in</a>
+            <a href="#" aria-label="Twitter">𝕏</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="apartments.html">Apartments</a></li>
+            <li><a href="map.html">Map View</a></li>
+            <li><a href="pricing.html">Pricing Plans</a></li>
+            <li><a href="bookings.html">Bookings</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="agents.html">Our Agents</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="inquiries.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Cookie Policy</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 SmartApart. All rights reserved.</p>
+        <p>Built with ❤ in Kosovo</p>
+      </div>
+    </div>
   </footer>
 
-  <script src="./js/inquiries.js"></script>
   <script>
-  document.addEventListener("DOMContentLoaded", function () {
-    const menuButtons = document.querySelectorAll(
-      ".menu-btn, .hamburger, .hamburger-btn, .mobile-menu-btn, #menuBtn, #hamburgerBtn"
-    );
+    // ---- HEADER SCROLL ----
+    const header = document.getElementById("siteHeader");
 
-    const menus = document.querySelectorAll(
-      ".mobile-menu, .nav-menu, .nav-links, .sidebar-menu, #mobileMenu, #navMenu"
-    );
+    window.addEventListener("scroll", () => {
+      header.classList.toggle("scrolled", window.scrollY > 60);
+    });
 
-    const menuLinks = document.querySelectorAll(
-      ".mobile-menu a, .nav-menu a, .nav-links a, .sidebar-menu a, #mobileMenu a, #navMenu a"
-    );
+    // ---- HAMBURGER MENU ----
+    const ham = document.getElementById("hamburger");
+    const nav = document.getElementById("siteNav");
 
-    function openMenu() {
-      menus.forEach(function (menu) {
-        menu.classList.add("active");
-        menu.classList.add("open");
-        menu.classList.add("show");
-      });
+    ham.addEventListener("click", () => {
+      ham.classList.toggle("open");
+      nav.classList.toggle("open");
+      document.body.classList.toggle("menu-open");
+    });
 
-      document.body.classList.add("menu-open");
+    // ---- PREFILL MESSAGE FROM URL PARAMS ----
+    const params = new URLSearchParams(window.location.search);
+    const agent = params.get("agent");
+    const type = params.get("type");
+    const apartmentId = params.get("id");
+    const messageField = document.getElementById("message");
+
+    if (agent && messageField) {
+      messageField.value = `Hello, I would like to contact ${agent} about apartment rental options.`;
     }
 
-    function closeMenu() {
-      menus.forEach(function (menu) {
-        menu.classList.remove("active");
-        menu.classList.remove("open");
-        menu.classList.remove("show");
-      });
-
-      document.body.classList.remove("menu-open");
+    if (type === "booking" && messageField) {
+      messageField.value = "Hello, I would like to send a booking inquiry for an apartment.";
     }
 
-    menuButtons.forEach(function (button) {
-      button.addEventListener("click", function (event) {
-        event.stopPropagation();
+    if (type === "viewing" && messageField) {
+      messageField.value = "Hello, I would like to request a viewing for an apartment.";
+    }
 
-        let isOpen = false;
+    if (apartmentId && messageField) {
+      messageField.value = `Hello, I am interested in apartment ID ${apartmentId}. Can you send me more information?`;
+    }
 
-        menus.forEach(function (menu) {
-          if (
-            menu.classList.contains("active") ||
-            menu.classList.contains("open") ||
-            menu.classList.contains("show")
-          ) {
-            isOpen = true;
-          }
-        });
-
-        if (isOpen) {
-          closeMenu();
-        } else {
-          openMenu();
+    // ---- REVEAL ANIMATION ----
+    const revealObs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add("revealed");
+          revealObs.unobserve(e.target);
         }
       });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll(".inquiry-form-card, .inquiry-info-card, .inquiry-faq-card, .cta-banner").forEach(el => {
+      el.classList.add("reveal-item");
+      revealObs.observe(el);
     });
+  </script>
 
-    menuLinks.forEach(function (link) {
-      link.addEventListener("click", function () {
-        closeMenu();
-      });
-    });
-
-    document.addEventListener("click", function (event) {
-      let clickedInsideMenu = false;
-      let clickedMenuButton = false;
-
-      menus.forEach(function (menu) {
-        if (menu.contains(event.target)) {
-          clickedInsideMenu = true;
-        }
-      });
-
-      menuButtons.forEach(function (button) {
-        if (button.contains(event.target)) {
-          clickedMenuButton = true;
-        }
-      });
-
-      if (!clickedInsideMenu && !clickedMenuButton) {
-        closeMenu();
-      }
-    });
-
-    document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape") {
-        closeMenu();
-      }
-    });
-  });
-</script>
-
+  <script src="js/inquiries.js"></script>
 </body>
 </html>

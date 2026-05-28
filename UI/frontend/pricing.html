@@ -4,299 +4,372 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SmartApart | Pricing</title>
-  <link rel="stylesheet" href="./css/style.css" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+
+  <style>
+    .pricing-section {
+      padding: 80px 0;
+      background: var(--off-white);
+    }
+
+    .pricing-card {
+      cursor: pointer;
+    }
+
+    .pricing-card.featured::after {
+      content: "Most Popular";
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      background: var(--blue);
+      color: #fff;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .pricing-note-section {
+      padding: 0 0 80px;
+      background: var(--off-white);
+    }
+
+    .pricing-note-card {
+      width: 88%;
+      max-width: 1260px;
+      margin: 0 auto;
+      background: #fff;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-xl);
+      padding: 42px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .pricing-note-card h2 {
+      font-family: var(--font-display);
+      font-size: 38px;
+      color: var(--navy);
+      margin-bottom: 14px;
+      line-height: 1.15;
+    }
+
+    .pricing-note-card p {
+      color: var(--gray-600);
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    .pricing-note-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .pricing-note-list div {
+      background: var(--gray-100);
+      border: 1px solid var(--gray-200);
+      padding: 15px 18px;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      color: var(--gray-800);
+    }
+
+    @media (max-width: 1000px) {
+      .pricing-note-card {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
+
 <body>
-  <header class="site-header">
+
+  <div class="top-message-box" id="topMsg"></div>
+
+  <!-- ======= HEADER ======= -->
+  <header class="site-header" id="siteHeader">
     <a href="index.html" class="site-brand">
       <div class="site-brand-box">🏢</div>
-      <span class="site-brand-text">SmartApart</span>
+      <span class="site-brand-text">Smart<em>Apart</em></span>
     </a>
 
-    <nav class="site-nav">
-  <a href="/" class="site-nav-btn">Home</a>
-  <a href="/apartments" class="site-nav-btn">Apartments</a>
-  <a href="/map" class="site-nav-btn">Map</a>
-  <a href="/agents" class="site-nav-btn">Agents</a>
-  <a href="/pricing" class="site-nav-btn active">Pricing</a>
-  <a href="/blog" class="site-nav-btn">Blog</a>
-  <a href="/about" class="site-nav-btn">About</a>
-  <a href="/bookings" class="site-nav-btn">Bookings</a>
-  <a href="/inquiries" class="site-nav-btn">Inquiries</a>
-  <a href="admin-login.html" class="site-nav-btn">Admin</a>
-</nav>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="site-nav" id="siteNav">
+      <a href="index.html" class="site-nav-btn">Home</a>
+      <a href="apartments.html" class="site-nav-btn">Apartments</a>
+      <a href="map.html" class="site-nav-btn">Map</a>
+      <a href="agents.html" class="site-nav-btn">Agents</a>
+      <a href="pricing.html" class="site-nav-btn active">Pricing</a>
+      <a href="blog.html" class="site-nav-btn">Blog</a>
+      <a href="about.html" class="site-nav-btn">About</a>
+      <a href="bookings.html" class="site-nav-btn">Bookings</a>
+      <a href="inquiries.html" class="site-nav-btn">Inquiries</a>
+      <a href="admin-login.html" class="site-nav-btn admin-btn">Admin</a>
+    </nav>
   </header>
 
-  <main>
-    <section class="page-hero small-hero">
-      <div class="container">
-        <span class="section-tag">RENTAL PRICING</span>
-        <h1>Transparent Apartment Price Ranges</h1>
+  <!-- ======= PAGE HERO ======= -->
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Rental Pricing</span>
+      <h1>Simple Pricing for <em>Every Budget</em></h1>
+      <p>
+        Explore general apartment rental price categories. SmartApart helps users compare
+        affordable, standard and premium apartments before sending an inquiry or booking request.
+      </p>
+    </div>
+  </section>
+
+  <!-- ======= PRICING CARDS ======= -->
+  <section class="pricing-section">
+    <div class="pricing-grid">
+
+      <div class="pricing-card" onclick="choosePlan('Basic Apartment')">
+        <div class="pricing-icon">🎓</div>
+        <h3>Basic Apartment</h3>
+        <div class="pricing-price">From €150/mo</div>
+        <p class="pricing-desc">
+          Suitable for students or individuals looking for affordable rent and essential living space.
+        </p>
+
+        <ul class="pricing-list">
+          <li>Student-friendly rent</li>
+          <li>Basic apartment features</li>
+          <li>Good for short-term needs</li>
+          <li>Simple and affordable option</li>
+          <li>Inquiry support included</li>
+        </ul>
+
+        <a href="apartments.html?q=basic" class="btn btn-outline-dark">View Basic Options</a>
+      </div>
+
+      <div class="pricing-card featured" onclick="choosePlan('Standard Apartment')">
+        <div class="pricing-icon">🏠</div>
+        <h3>Standard Apartment</h3>
+        <div class="pricing-price">From €250/mo</div>
+        <p class="pricing-desc">
+          A balanced option with better comfort, practical space and suitable locations for everyday living.
+        </p>
+
+        <ul class="pricing-list">
+          <li>Best value for most users</li>
+          <li>Comfortable living space</li>
+          <li>Good city locations</li>
+          <li>Suitable for couples or families</li>
+          <li>Agent recommendation available</li>
+        </ul>
+
+        <a href="apartments.html?q=standard" class="btn btn-primary">View Standard Options</a>
+      </div>
+
+      <div class="pricing-card" onclick="choosePlan('Premium Apartment')">
+        <div class="pricing-icon">✨</div>
+        <h3>Premium Apartment</h3>
+        <div class="pricing-price">From €350/mo</div>
+        <p class="pricing-desc">
+          Modern apartments with better locations, more features and higher comfort for users who want more.
+        </p>
+
+        <ul class="pricing-list">
+          <li>Premium locations</li>
+          <li>Modern apartment design</li>
+          <li>More space and comfort</li>
+          <li>Better amenities</li>
+          <li>Priority inquiry support</li>
+        </ul>
+
+        <a href="apartments.html?q=premium" class="btn btn-outline-dark">View Premium Options</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======= PRICING INFO ======= -->
+  <section class="pricing-note-section">
+    <div class="pricing-note-card">
+      <div>
+        <h2>How Pricing Works</h2>
         <p>
-          Explore typical apartment price categories and understand which option fits students, families, or professionals.
+          Prices in SmartApart are shown as general rental categories. The final price can depend on
+          apartment location, size, number of rooms, condition, availability and included services.
+          Users can compare price ranges and then continue to the apartment listings or send an inquiry.
         </p>
       </div>
-    </section>
 
-    <section class="section">
-      <div class="container">
-        <div class="section-header center">
-          <span class="section-tag">PRICE PLANS</span>
-          <h2>Choose the right rental category</h2>
+      <div class="pricing-note-list">
+        <div>💶 Compare apartments by monthly rent</div>
+        <div>📍 Prices change depending on city and location</div>
+        <div>🏠 Larger apartments usually have higher prices</div>
+        <div>💬 Users can ask for more details through inquiries</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= CTA BANNER ======= -->
+  <section class="section-cta-banner">
+    <div class="container">
+      <div class="cta-banner">
+        <div class="cta-banner-content">
+          <h2>Not Sure Which Price Range <em>Fits You?</em></h2>
           <p>
-            This pricing page helps users understand apartment options before sending an inquiry or booking request.
+            Send an inquiry and our team will help you find apartments based on your budget,
+            preferred city and living needs.
           </p>
+
+          <div class="cta-banner-actions">
+            <a href="apartments.html" class="btn btn-primary-lg">Browse Apartments</a>
+            <a href="inquiries.html" class="btn btn-ghost-lg">Ask for Recommendation</a>
+          </div>
         </div>
 
-        <div class="pricing-grid">
-          <article class="pricing-card">
-            <div class="pricing-icon">🎓</div>
-            <h3>Student Apartment</h3>
-            <p class="pricing-price">€100–€220</p>
-            <p class="pricing-desc">
-              Affordable apartments for students looking for simple, practical, and budget-friendly living spaces.
-            </p>
-            <ul class="pricing-list">
-              <li>Basic furniture options</li>
-              <li>Near university areas</li>
-              <li>Suitable for one or two students</li>
-            </ul>
-            <a href="apartments.html" class="btn btn-secondary-outline">View Options</a>
-          </article>
+        <div class="cta-banner-visual">
+          <div class="cta-float-card">
+            <div class="cta-float-row">
+              <span class="cta-float-icon">💶</span>
+              <div>
+                <strong>Best Value</strong>
+                <span>Standard apartments</span>
+              </div>
+              <em>€250+</em>
+            </div>
+          </div>
 
-          <article class="pricing-card featured">
-            <div class="pricing-icon">🏙️</div>
-            <h3>City Apartment</h3>
-            <p class="pricing-price">€220–€400</p>
-            <p class="pricing-desc">
-              Balanced apartments for users who want comfort, good location, and reliable access to city services.
-            </p>
-            <ul class="pricing-list">
-              <li>Central locations</li>
-              <li>Modern living spaces</li>
-              <li>Good for professionals</li>
-            </ul>
-            <a href="apartments.html" class="btn btn-primary">Browse Apartments</a>
-          </article>
+          <div class="cta-float-card cta-float-card-sm">
+            <div class="cta-float-row">
+              <span class="cta-float-icon">✓</span>
+              <div>
+                <strong>Transparent Prices</strong>
+              </div>
+            </div>
+          </div>
+        </div>
 
-          <article class="pricing-card">
-            <div class="pricing-icon">✨</div>
-            <h3>Luxury Flat</h3>
-            <p class="pricing-price">€400+</p>
-            <p class="pricing-desc">
-              Premium apartments with more space, better interior, balcony, parking, or other advanced features.
-            </p>
-            <ul class="pricing-list">
-              <li>Premium interior</li>
-              <li>Parking or balcony options</li>
-              <li>Family-friendly space</li>
-            </ul>
-            <a href="contact.html" class="btn btn-secondary-outline">Ask Agent</a>
-          </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= FOOTER ======= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col footer-brand-col">
+          <div class="footer-brand">
+            <div class="site-brand-box">🏢</div>
+            <span class="site-brand-text">Smart<em>Apart</em></span>
+          </div>
+
+          <p>Kosovo's most trusted apartment rental platform. Modern homes, transparent pricing, real support.</p>
+
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook">f</a>
+            <a href="#" aria-label="Instagram">in</a>
+            <a href="#" aria-label="Twitter">𝕏</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="apartments.html">Apartments</a></li>
+            <li><a href="map.html">Map View</a></li>
+            <li><a href="pricing.html">Pricing Plans</a></li>
+            <li><a href="bookings.html">Bookings</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="agents.html">Our Agents</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="inquiries.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Cookie Policy</a></li>
+          </ul>
         </div>
       </div>
-    </section>
 
-    <section class="section-dark">
-      <div class="container pricing-note">
-        <span class="section-tag">DEMO NOTE</span>
-        <h2>Prices are connected with real apartment listings.</h2>
-        <p>
-          The public apartments page displays prices dynamically from the backend, while this page explains the general price categories for users.
-        </p>
+      <div class="footer-bottom">
+        <p>© 2026 SmartApart. All rights reserved.</p>
+        <p>Built with ❤ in Kosovo</p>
       </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="container footer-bottom">
-      <p>© 2026 SmartApart. All rights reserved.</p>
-      <p>Apartment Rental Management System</p>
     </div>
   </footer>
+
   <script>
-  document.addEventListener("DOMContentLoaded", function () {
-    const menuButtons = document.querySelectorAll(
-      ".menu-btn, .hamburger, .hamburger-btn, .mobile-menu-btn, #menuBtn, #hamburgerBtn"
-    );
+    // ---- HEADER SCROLL ----
+    const header = document.getElementById("siteHeader");
 
-    const menus = document.querySelectorAll(
-      ".mobile-menu, .nav-menu, .nav-links, .sidebar-menu, #mobileMenu, #navMenu"
-    );
+    window.addEventListener("scroll", () => {
+      header.classList.toggle("scrolled", window.scrollY > 60);
+    });
 
-    const menuLinks = document.querySelectorAll(
-      ".mobile-menu a, .nav-menu a, .nav-links a, .sidebar-menu a, #mobileMenu a, #navMenu a"
-    );
+    // ---- HAMBURGER MENU ----
+    const ham = document.getElementById("hamburger");
+    const nav = document.getElementById("siteNav");
 
-    function openMenu() {
-      menus.forEach(function (menu) {
-        menu.classList.add("active");
-        menu.classList.add("open");
-        menu.classList.add("show");
-      });
+    ham.addEventListener("click", () => {
+      ham.classList.toggle("open");
+      nav.classList.toggle("open");
+      document.body.classList.toggle("menu-open");
+    });
 
-      document.body.classList.add("menu-open");
+    // ---- CHOOSE PLAN ----
+    function choosePlan(planName) {
+      showMsg(`${planName} selected. Opening related apartments...`, "success");
+
+      setTimeout(() => {
+        window.location.href = `apartments.html?q=${encodeURIComponent(planName)}`;
+      }, 900);
     }
 
-    function closeMenu() {
-      menus.forEach(function (menu) {
-        menu.classList.remove("active");
-        menu.classList.remove("open");
-        menu.classList.remove("show");
-      });
+    // ---- MESSAGE BOX ----
+    function showMsg(text, type = "success") {
+      const box = document.getElementById("topMsg");
+      box.textContent = text;
+      box.className = `top-message-box show ${type}`;
 
-      document.body.classList.remove("menu-open");
+      setTimeout(() => {
+        box.className = "top-message-box";
+      }, 4000);
     }
 
-    menuButtons.forEach(function (button) {
-      button.addEventListener("click", function (event) {
-        event.stopPropagation();
-
-        let isOpen = false;
-
-        menus.forEach(function (menu) {
-          if (
-            menu.classList.contains("active") ||
-            menu.classList.contains("open") ||
-            menu.classList.contains("show")
-          ) {
-            isOpen = true;
-          }
-        });
-
-        if (isOpen) {
-          closeMenu();
-        } else {
-          openMenu();
+    // ---- REVEAL ANIMATION ----
+    const revealObs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add("revealed");
+          revealObs.unobserve(e.target);
         }
       });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll(".pricing-card, .pricing-note-card, .cta-banner").forEach(el => {
+      el.classList.add("reveal-item");
+      revealObs.observe(el);
     });
+  </script>
 
-    menuLinks.forEach(function (link) {
-      link.addEventListener("click", function () {
-        closeMenu();
-      });
-    });
-
-    document.addEventListener("click", function (event) {
-      let clickedInsideMenu = false;
-      let clickedMenuButton = false;
-
-      menus.forEach(function (menu) {
-        if (menu.contains(event.target)) {
-          clickedInsideMenu = true;
-        }
-      });
-
-      menuButtons.forEach(function (button) {
-        if (button.contains(event.target)) {
-          clickedMenuButton = true;
-        }
-      });
-
-      if (!clickedInsideMenu && !clickedMenuButton) {
-        closeMenu();
-      }
-    });
-
-    document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape") {
-        closeMenu();
-      }
-    });
-  });
-</script>
-<script>
-  document.addEventListener("DOMContentLoaded", function () {
-    const menuButtons = document.querySelectorAll(
-      ".menu-btn, .hamburger, .hamburger-btn, .mobile-menu-btn, #menuBtn, #hamburgerBtn"
-    );
-
-    const menus = document.querySelectorAll(
-      ".mobile-menu, .nav-menu, .nav-links, .sidebar-menu, #mobileMenu, #navMenu"
-    );
-
-    const menuLinks = document.querySelectorAll(
-      ".mobile-menu a, .nav-menu a, .nav-links a, .sidebar-menu a, #mobileMenu a, #navMenu a"
-    );
-
-    function openMenu() {
-      menus.forEach(function (menu) {
-        menu.classList.add("active");
-        menu.classList.add("open");
-        menu.classList.add("show");
-      });
-
-      document.body.classList.add("menu-open");
-    }
-
-    function closeMenu() {
-      menus.forEach(function (menu) {
-        menu.classList.remove("active");
-        menu.classList.remove("open");
-        menu.classList.remove("show");
-      });
-
-      document.body.classList.remove("menu-open");
-    }
-
-    menuButtons.forEach(function (button) {
-      button.addEventListener("click", function (event) {
-        event.stopPropagation();
-
-        let isOpen = false;
-
-        menus.forEach(function (menu) {
-          if (
-            menu.classList.contains("active") ||
-            menu.classList.contains("open") ||
-            menu.classList.contains("show")
-          ) {
-            isOpen = true;
-          }
-        });
-
-        if (isOpen) {
-          closeMenu();
-        } else {
-          openMenu();
-        }
-      });
-    });
-
-    menuLinks.forEach(function (link) {
-      link.addEventListener("click", function () {
-        closeMenu();
-      });
-    });
-
-    document.addEventListener("click", function (event) {
-      let clickedInsideMenu = false;
-      let clickedMenuButton = false;
-
-      menus.forEach(function (menu) {
-        if (menu.contains(event.target)) {
-          clickedInsideMenu = true;
-        }
-      });
-
-      menuButtons.forEach(function (button) {
-        if (button.contains(event.target)) {
-          clickedMenuButton = true;
-        }
-      });
-
-      if (!clickedInsideMenu && !clickedMenuButton) {
-        closeMenu();
-      }
-    });
-
-    document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape") {
-        closeMenu();
-      }
-    });
-  });
-</script>
 </body>
 </html>

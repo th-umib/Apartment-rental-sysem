@@ -4,182 +4,377 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SmartApart | Agents</title>
-  <link rel="icon" href="./assets/favicon.png?v=3" type="image/png" />
-  <link rel="shortcut icon" href="./assets/favicon.png?v=3" type="image/png" />
-  <link rel="stylesheet" href="./css/style.css" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+
+  <style>
+    .agents-section {
+      padding: 80px 0;
+      background: var(--off-white);
+    }
+
+    .agent-card {
+      cursor: pointer;
+    }
+
+    .agent-contact {
+      margin-top: 18px;
+      display: grid;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--gray-600);
+    }
+
+    .agent-contact span {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .agents-info-section {
+      padding: 0 0 80px;
+      background: var(--off-white);
+    }
+
+    .agents-info-card {
+      width: 88%;
+      max-width: 1260px;
+      margin: 0 auto;
+      background: #fff;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-xl);
+      padding: 42px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .agents-info-card h2 {
+      font-family: var(--font-display);
+      font-size: 38px;
+      color: var(--navy);
+      margin-bottom: 14px;
+      line-height: 1.15;
+    }
+
+    .agents-info-card p {
+      color: var(--gray-600);
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    .agents-info-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .agents-info-list div {
+      background: var(--gray-100);
+      border: 1px solid var(--gray-200);
+      padding: 15px 18px;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      color: var(--gray-800);
+    }
+
+    @media (max-width: 1000px) {
+      .agents-info-card {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-  <header class="site-header">
+  <div class="top-message-box" id="topMsg"></div>
+
+  <!-- ======= HEADER ======= -->
+  <header class="site-header" id="siteHeader">
     <a href="index.html" class="site-brand">
       <div class="site-brand-box">🏢</div>
-      <span class="site-brand-text">SmartApart</span>
+      <span class="site-brand-text">Smart<em>Apart</em></span>
     </a>
 
-    <nav class="site-nav">
-  <a href="/" class="site-nav-btn">Home</a>
-  <a href="/apartments" class="site-nav-btn">Apartments</a>
-  <a href="/map" class="site-nav-btn">Map</a>
-  <a href="/agents" class="site-nav-btn active">Agents</a>
-  <a href="/pricing" class="site-nav-btn">Pricing</a>
-  <a href="/blog" class="site-nav-btn">Blog</a>
-  <a href="/about" class="site-nav-btn">About</a>
-  <a href="/bookings" class="site-nav-btn">Bookings</a>
-  <a href="/inquiries" class="site-nav-btn">Inquiries</a>
-  <a href="admin-login.html" class="site-nav-btn">Admin</a>
-</nav>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="site-nav" id="siteNav">
+      <a href="index.html" class="site-nav-btn">Home</a>
+      <a href="apartments.html" class="site-nav-btn">Apartments</a>
+      <a href="map.html" class="site-nav-btn">Map</a>
+      <a href="agents.html" class="site-nav-btn active">Agents</a>
+      <a href="pricing.html" class="site-nav-btn">Pricing</a>
+      <a href="blog.html" class="site-nav-btn">Blog</a>
+      <a href="about.html" class="site-nav-btn">About</a>
+      <a href="bookings.html" class="site-nav-btn">Bookings</a>
+      <a href="inquiries.html" class="site-nav-btn">Inquiries</a>
+      <a href="admin-login.html" class="site-nav-btn admin-btn">Admin</a>
+    </nav>
   </header>
 
-  <main>
-    <section class="page-hero">
-      <div class="container">
-        <span class="eyebrow">Our Team</span>
-        <h1>Meet the SmartApart Agents</h1>
+  <!-- ======= PAGE HERO ======= -->
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Our Team</span>
+      <h1>Meet the Agents Behind <em>SmartApart</em></h1>
+      <p>
+        Our agents help users find suitable apartments, understand rental details,
+        send inquiries and make the renting process easier and more reliable.
+      </p>
+    </div>
+  </section>
+
+  <!-- ======= AGENTS GRID ======= -->
+  <section class="agents-section">
+    <div class="agents-grid">
+
+      <div class="agent-card" onclick="contactAgent('Arta Morina')">
+        <div class="agent-avatar">AM</div>
+        <h3>Arta Morina</h3>
+        <p class="agent-role">Senior Rental Agent</p>
         <p>
-          Our agents help users find reliable apartments, manage inquiries,
-          and support the rental process from start to finish.
+          Responsible for premium apartment listings, client communication and rental guidance.
+          She helps users compare locations, prices and apartment features.
+        </p>
+
+        <div class="agent-meta">
+          <span>Pristina</span>
+          <span>Premium Rentals</span>
+          <span>5+ years</span>
+        </div>
+
+        <div class="agent-contact">
+          <span>📧 arta@smartapart.com</span>
+          <span>📞 +383 44 100 200</span>
+        </div>
+      </div>
+
+      <div class="agent-card" onclick="contactAgent('Besnik Haliti')">
+        <div class="agent-avatar">BH</div>
+        <h3>Besnik Haliti</h3>
+        <p class="agent-role">Booking Coordinator</p>
+        <p>
+          Supports users with apartment availability, booking requests and viewing schedules.
+          He makes sure every inquiry receives a clear and quick response.
+        </p>
+
+        <div class="agent-meta">
+          <span>Prizren</span>
+          <span>Bookings</span>
+          <span>Fast Support</span>
+        </div>
+
+        <div class="agent-contact">
+          <span>📧 besnik@smartapart.com</span>
+          <span>📞 +383 45 220 330</span>
+        </div>
+      </div>
+
+      <div class="agent-card" onclick="contactAgent('Sara Krasniqi')">
+        <div class="agent-avatar">SK</div>
+        <h3>Sara Krasniqi</h3>
+        <p class="agent-role">Student Housing Advisor</p>
+        <p>
+          Helps students and young professionals find affordable apartments near universities,
+          transport lines and important city services.
+        </p>
+
+        <div class="agent-meta">
+          <span>Mitrovica</span>
+          <span>Student Friendly</span>
+          <span>Affordable</span>
+        </div>
+
+        <div class="agent-contact">
+          <span>📧 sara@smartapart.com</span>
+          <span>📞 +383 49 400 500</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======= AGENTS INFO ======= -->
+  <section class="agents-info-section">
+    <div class="agents-info-card">
+      <div>
+        <h2>How Our Agents Help</h2>
+        <p>
+          SmartApart agents are not only contact persons. They guide users through the process
+          of choosing a suitable apartment, understanding apartment details, comparing rental prices
+          and sending the right inquiry. This makes the platform more professional, organized and user-friendly.
         </p>
       </div>
-    </section>
 
-    <section class="page-section">
-      <div class="section-intro">
-        <span class="eyebrow">Trusted Support</span>
-        <h2>Professional rental assistance</h2>
-        <p>
-          SmartApart is designed to make apartment search easier, safer, and
-          more organized for students, families, and professionals.
-        </p>
+      <div class="agents-info-list">
+        <div>✅ Verify apartment information before users contact owners</div>
+        <div>📍 Recommend apartments based on location and budget</div>
+        <div>💬 Respond to inquiries and booking questions</div>
+        <div>🏠 Help users find apartments that match their needs</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= CTA BANNER ======= -->
+  <section class="section-cta-banner">
+    <div class="container">
+      <div class="cta-banner">
+        <div class="cta-banner-content">
+          <h2>Need Help from <em>an Agent?</em></h2>
+          <p>
+            Send an inquiry and our team will help you find the best apartment based on your city,
+            budget, size and preferences.
+          </p>
+
+          <div class="cta-banner-actions">
+            <a href="inquiries.html" class="btn btn-primary-lg">Contact an Agent</a>
+            <a href="apartments.html" class="btn btn-ghost-lg">View Apartments</a>
+          </div>
+        </div>
+
+        <div class="cta-banner-visual">
+          <div class="cta-float-card">
+            <div class="cta-float-row">
+              <span class="cta-float-icon">💬</span>
+              <div>
+                <strong>Agent Support</strong>
+                <span>Fast replies</span>
+              </div>
+              <em>24h</em>
+            </div>
+          </div>
+
+          <div class="cta-float-card cta-float-card-sm">
+            <div class="cta-float-row">
+              <span class="cta-float-icon">✓</span>
+              <div>
+                <strong>Verified Agents</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= FOOTER ======= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col footer-brand-col">
+          <div class="footer-brand">
+            <div class="site-brand-box">🏢</div>
+            <span class="site-brand-text">Smart<em>Apart</em></span>
+          </div>
+
+          <p>Kosovo's most trusted apartment rental platform. Modern homes, transparent pricing, real support.</p>
+
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook">f</a>
+            <a href="#" aria-label="Instagram">in</a>
+            <a href="#" aria-label="Twitter">𝕏</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="apartments.html">Apartments</a></li>
+            <li><a href="map.html">Map View</a></li>
+            <li><a href="pricing.html">Pricing Plans</a></li>
+            <li><a href="bookings.html">Bookings</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="agents.html">Our Agents</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="inquiries.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Cookie Policy</a></li>
+          </ul>
+        </div>
       </div>
 
-      <div class="agents-grid">
-      
-        <article class="agent-card">
-          <div class="agent-avatar">TH</div>
-          <h3>Tringa Hyseni</h3>
-          <p class="agent-role">Lead Rental Coordinator</p>
-          <p>
-            Supports apartment management, user inquiries, and admin communication
-            for a smoother rental process.
-          </p>
-          <a href="contact.html" class="secondary-btn">Contact Agent</a>
-        </article>
-
-        <article class="agent-card">
-          <div class="agent-avatar">SA</div>
-          <h3>SmartApart Support</h3>
-          <p class="agent-role">Customer Assistance</p>
-          <p>
-            Helps users understand apartment details, availability, booking steps,
-            and inquiry communication.
-          </p>
-          <a href="inquiries.html" class="secondary-btn">Send Inquiry</a>
-        </article>
-
-        <article class="agent-card">
-          <div class="agent-avatar">AD</div>
-          <h3>Admin Team</h3>
-          <p class="agent-role">Listing Management</p>
-          <p>
-            Manages apartment data, updates listings, reviews requests, and keeps
-            the platform organized.
-          </p>
-          <a href="admin.html" class="secondary-btn">Admin Area</a>
-        </article>
+      <div class="footer-bottom">
+        <p>© 2026 SmartApart. All rights reserved.</p>
+        <p>Built with ❤ in Kosovo</p>
       </div>
-    </section>
-  </main>
-<script>
-  document.addEventListener("DOMContentLoaded", function () {
-    const menuButtons = document.querySelectorAll(
-      ".menu-btn, .hamburger, .hamburger-btn, .mobile-menu-btn, #menuBtn, #hamburgerBtn"
-    );
+    </div>
+  </footer>
 
-    const menus = document.querySelectorAll(
-      ".mobile-menu, .nav-menu, .nav-links, .sidebar-menu, #mobileMenu, #navMenu"
-    );
+  <script>
+    // ---- HEADER SCROLL ----
+    const header = document.getElementById("siteHeader");
 
-    const menuLinks = document.querySelectorAll(
-      ".mobile-menu a, .nav-menu a, .nav-links a, .sidebar-menu a, #mobileMenu a, #navMenu a"
-    );
+    window.addEventListener("scroll", () => {
+      header.classList.toggle("scrolled", window.scrollY > 60);
+    });
 
-    function openMenu() {
-      menus.forEach(function (menu) {
-        menu.classList.add("active");
-        menu.classList.add("open");
-        menu.classList.add("show");
-      });
+    // ---- HAMBURGER MENU ----
+    const ham = document.getElementById("hamburger");
+    const nav = document.getElementById("siteNav");
 
-      document.body.classList.add("menu-open");
+    ham.addEventListener("click", () => {
+      ham.classList.toggle("open");
+      nav.classList.toggle("open");
+      document.body.classList.toggle("menu-open");
+    });
+
+    // ---- CONTACT AGENT ----
+    function contactAgent(agentName) {
+      showMsg(`You selected ${agentName}. Redirecting to inquiries...`, "success");
+
+      setTimeout(() => {
+        window.location.href = `inquiries.html?agent=${encodeURIComponent(agentName)}`;
+      }, 900);
     }
 
-    function closeMenu() {
-      menus.forEach(function (menu) {
-        menu.classList.remove("active");
-        menu.classList.remove("open");
-        menu.classList.remove("show");
-      });
+    // ---- MESSAGE BOX ----
+    function showMsg(text, type = "success") {
+      const box = document.getElementById("topMsg");
+      box.textContent = text;
+      box.className = `top-message-box show ${type}`;
 
-      document.body.classList.remove("menu-open");
+      setTimeout(() => {
+        box.className = "top-message-box";
+      }, 4000);
     }
 
-    menuButtons.forEach(function (button) {
-      button.addEventListener("click", function (event) {
-        event.stopPropagation();
-
-        let isOpen = false;
-
-        menus.forEach(function (menu) {
-          if (
-            menu.classList.contains("active") ||
-            menu.classList.contains("open") ||
-            menu.classList.contains("show")
-          ) {
-            isOpen = true;
-          }
-        });
-
-        if (isOpen) {
-          closeMenu();
-        } else {
-          openMenu();
+    // ---- REVEAL ANIMATION ----
+    const revealObs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add("revealed");
+          revealObs.unobserve(e.target);
         }
       });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll(".agent-card, .agents-info-card, .cta-banner").forEach(el => {
+      el.classList.add("reveal-item");
+      revealObs.observe(el);
     });
+  </script>
 
-    menuLinks.forEach(function (link) {
-      link.addEventListener("click", function () {
-        closeMenu();
-      });
-    });
-
-    document.addEventListener("click", function (event) {
-      let clickedInsideMenu = false;
-      let clickedMenuButton = false;
-
-      menus.forEach(function (menu) {
-        if (menu.contains(event.target)) {
-          clickedInsideMenu = true;
-        }
-      });
-
-      menuButtons.forEach(function (button) {
-        if (button.contains(event.target)) {
-          clickedMenuButton = true;
-        }
-      });
-
-      if (!clickedInsideMenu && !clickedMenuButton) {
-        closeMenu();
-      }
-    });
-
-    document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape") {
-        closeMenu();
-      }
-    });
-  });
-</script>
 </body>
 </html>

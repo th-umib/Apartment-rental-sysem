@@ -4,198 +4,395 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SmartApart | Blog</title>
-  <link rel="stylesheet" href="./css/style.css" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+
+  <style>
+    .blog-section {
+      padding: 80px 0;
+      background: var(--off-white);
+    }
+
+    .blog-card {
+      cursor: pointer;
+    }
+
+    .blog-meta {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      color: var(--gray-400);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .featured-blog .blog-meta {
+      color: rgba(200, 218, 255, 0.65);
+    }
+
+    .blog-extra-section {
+      padding: 0 0 80px;
+      background: var(--off-white);
+    }
+
+    .blog-extra-card {
+      width: 88%;
+      max-width: 1260px;
+      margin: 0 auto;
+      background: #fff;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-xl);
+      padding: 42px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .blog-extra-card h2 {
+      font-family: var(--font-display);
+      font-size: 38px;
+      color: var(--navy);
+      margin-bottom: 14px;
+      line-height: 1.15;
+    }
+
+    .blog-extra-card p {
+      color: var(--gray-600);
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    .blog-extra-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .blog-extra-list div {
+      background: var(--gray-100);
+      border: 1px solid var(--gray-200);
+      padding: 15px 18px;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      color: var(--gray-800);
+    }
+
+    @media (max-width: 1000px) {
+      .blog-extra-card {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
+
 <body>
-  <header class="site-header">
+
+  <div class="top-message-box" id="topMsg"></div>
+
+  <!-- ======= HEADER ======= -->
+  <header class="site-header" id="siteHeader">
     <a href="index.html" class="site-brand">
       <div class="site-brand-box">🏢</div>
-      <span class="site-brand-text">SmartApart</span>
+      <span class="site-brand-text">Smart<em>Apart</em></span>
     </a>
 
-   <nav class="site-nav">
-  <a href="/" class="site-nav-btn">Home</a>
-  <a href="/apartments" class="site-nav-btn">Apartments</a>
-  <a href="/map" class="site-nav-btn">Map</a>
-  <a href="/agents" class="site-nav-btn">Agents</a>
-  <a href="/pricing" class="site-nav-btn">Pricing</a>
-  <a href="/blog" class="site-nav-btn active">Blog</a>
-  <a href="/about" class="site-nav-btn">About</a>
-  <a href="/bookings" class="site-nav-btn">Bookings</a>
-  <a href="/inquiries" class="site-nav-btn">Inquiries</a>
-  <a href="admin-login.html" class="site-nav-btn">Admin</a>
-</nav>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="site-nav" id="siteNav">
+      <a href="index.html" class="site-nav-btn">Home</a>
+      <a href="apartments.html" class="site-nav-btn">Apartments</a>
+      <a href="map.html" class="site-nav-btn">Map</a>
+      <a href="agents.html" class="site-nav-btn">Agents</a>
+      <a href="pricing.html" class="site-nav-btn">Pricing</a>
+      <a href="blog.html" class="site-nav-btn active">Blog</a>
+      <a href="about.html" class="site-nav-btn">About</a>
+      <a href="bookings.html" class="site-nav-btn">Bookings</a>
+      <a href="inquiries.html" class="site-nav-btn">Inquiries</a>
+      <a href="admin-login.html" class="site-nav-btn admin-btn">Admin</a>
+    </nav>
   </header>
 
-  <main>
-    <section class="page-hero small-hero">
-      <div class="container">
-        <span class="section-tag">RENTAL GUIDES</span>
-        <h1>SmartApart Blog</h1>
+  <!-- ======= PAGE HERO ======= -->
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">SmartApart Blog</span>
+      <h1>Rental Tips, Guides and <em>Apartment Advice</em></h1>
+      <p>
+        Read useful information about apartment renting, choosing the right location,
+        comparing prices and preparing for a smoother rental experience.
+      </p>
+    </div>
+  </section>
+
+  <!-- ======= BLOG GRID ======= -->
+  <section class="blog-section">
+    <div class="blog-grid">
+
+      <div class="blog-card featured-blog" onclick="openBlog('How to Choose an Apartment')">
+        <span class="blog-category">Guide</span>
+
+        <div class="blog-meta">
+          <span>📅 May 2026</span>
+          <span>⏱ 5 min read</span>
+        </div>
+
+        <h3>How to Choose the Right Apartment</h3>
         <p>
-          Helpful articles for users who want to understand apartment renting, booking, and safe communication before choosing a place.
+          Choosing an apartment is not only about the price. Users should compare location,
+          size, comfort, safety, transportation, and monthly expenses before making a decision.
+        </p>
+
+        <a href="apartments.html">Start browsing →</a>
+      </div>
+
+      <div class="blog-card" onclick="openBlog('Why Location Matters')">
+        <span class="blog-category">Location</span>
+
+        <div class="blog-meta">
+          <span>📅 May 2026</span>
+          <span>⏱ 3 min read</span>
+        </div>
+
+        <h3>Why Location Matters</h3>
+        <p>
+          Location is one of the most important factors when renting an apartment.
+          A good location saves time, improves comfort and makes daily life easier.
+        </p>
+
+        <a href="map.html">View map →</a>
+      </div>
+
+      <div class="blog-card" onclick="openBlog('Student Apartment Tips')">
+        <span class="blog-category">Students</span>
+
+        <div class="blog-meta">
+          <span>📅 May 2026</span>
+          <span>⏱ 4 min read</span>
+        </div>
+
+        <h3>Student Apartment Tips</h3>
+        <p>
+          Students usually need affordable, safe and practical apartments close to university,
+          transport, markets and essential services.
+        </p>
+
+        <a href="apartments.html?q=student">Student options →</a>
+      </div>
+
+      <div class="blog-card" onclick="openBlog('Budget Planning')">
+        <span class="blog-category">Budget</span>
+
+        <div class="blog-meta">
+          <span>📅 May 2026</span>
+          <span>⏱ 4 min read</span>
+        </div>
+
+        <h3>How to Plan Your Rental Budget</h3>
+        <p>
+          Before choosing an apartment, users should calculate rent, utilities,
+          transport costs and possible extra expenses.
+        </p>
+
+        <a href="pricing.html">Check pricing →</a>
+      </div>
+
+      <div class="blog-card" onclick="openBlog('Questions Before Renting')">
+        <span class="blog-category">Checklist</span>
+
+        <div class="blog-meta">
+          <span>📅 May 2026</span>
+          <span>⏱ 6 min read</span>
+        </div>
+
+        <h3>Questions to Ask Before Renting</h3>
+        <p>
+          Users should ask about payment terms, included services, apartment condition,
+          contract details and available move-in dates.
+        </p>
+
+        <a href="inquiries.html">Send inquiry →</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======= BLOG INFO ======= -->
+  <section class="blog-extra-section">
+    <div class="blog-extra-card">
+      <div>
+        <h2>Why We Added a Blog</h2>
+        <p>
+          The blog section makes the platform more helpful for users. Instead of only showing apartments,
+          SmartApart also gives guidance about renting, comparing apartments, understanding locations
+          and making better decisions before contacting an agent.
         </p>
       </div>
-    </section>
 
-    <section class="section">
-      <div class="container">
-        <div class="section-header center">
-          <span class="section-tag">LATEST INSIGHTS</span>
-          <h2>Guides for better apartment decisions</h2>
+      <div class="blog-extra-list">
+        <div>📌 Helps users understand apartment renting better</div>
+        <div>💶 Gives advice about prices and budgeting</div>
+        <div>📍 Explains why location is important</div>
+        <div>💬 Encourages users to send better inquiries</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= CTA BANNER ======= -->
+  <section class="section-cta-banner">
+    <div class="container">
+      <div class="cta-banner">
+        <div class="cta-banner-content">
+          <h2>Ready to Apply These <em>Tips?</em></h2>
           <p>
-            The blog section makes the platform look more complete and gives users extra guidance during the rental process.
+            Browse apartments, compare price ranges, check locations and contact our team
+            when you find a place that fits your needs.
           </p>
+
+          <div class="cta-banner-actions">
+            <a href="apartments.html" class="btn btn-primary-lg">Browse Apartments</a>
+            <a href="inquiries.html" class="btn btn-ghost-lg">Ask a Question</a>
+          </div>
         </div>
 
-        <div class="blog-grid">
-          <article class="blog-card featured-blog">
-            <div class="blog-category">Guide</div>
-            <h3>How to choose the right apartment for your needs</h3>
-            <p>
-              Before booking an apartment, users should compare location, price, availability, and comfort. SmartApart helps organize these details clearly.
-            </p>
-            <a href="apartments.html">Explore apartments →</a>
-          </article>
+        <div class="cta-banner-visual">
+          <div class="cta-float-card">
+            <div class="cta-float-row">
+              <span class="cta-float-icon">📝</span>
+              <div>
+                <strong>Rental Guide</strong>
+                <span>Tips for users</span>
+              </div>
+              <em>New</em>
+            </div>
+          </div>
 
-          <article class="blog-card">
-            <div class="blog-category">Students</div>
-            <h3>What students should check before renting</h3>
-            <p>
-              Students should focus on distance, monthly price, safety, and basic furniture before making a decision.
-            </p>
-            <a href="pricing.html">View price ranges →</a>
-          </article>
+          <div class="cta-float-card cta-float-card-sm">
+            <div class="cta-float-row">
+              <span class="cta-float-icon">✓</span>
+              <div>
+                <strong>Helpful Articles</strong>
+              </div>
+            </div>
+          </div>
+        </div>
 
-          <article class="blog-card">
-            <div class="blog-category">Safety</div>
-            <h3>Why verified listings are important</h3>
-            <p>
-              Clear listing information helps users avoid confusion and makes communication between renters and admins easier.
-            </p>
-            <a href="about.html">Learn about SmartApart →</a>
-          </article>
+      </div>
+    </div>
+  </section>
 
-          <article class="blog-card">
-            <div class="blog-category">Booking</div>
-            <h3>How the booking process works</h3>
-            <p>
-              Users can browse apartments, send an inquiry, and continue with booking once they find a suitable apartment.
-            </p>
-            <a href="bookings.html">Go to bookings →</a>
-          </article>
+  <!-- ======= FOOTER ======= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col footer-brand-col">
+          <div class="footer-brand">
+            <div class="site-brand-box">🏢</div>
+            <span class="site-brand-text">Smart<em>Apart</em></span>
+          </div>
+
+          <p>Kosovo's most trusted apartment rental platform. Modern homes, transparent pricing, real support.</p>
+
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook">f</a>
+            <a href="#" aria-label="Instagram">in</a>
+            <a href="#" aria-label="Twitter">𝕏</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="apartments.html">Apartments</a></li>
+            <li><a href="map.html">Map View</a></li>
+            <li><a href="pricing.html">Pricing Plans</a></li>
+            <li><a href="bookings.html">Bookings</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="agents.html">Our Agents</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="inquiries.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Cookie Policy</a></li>
+          </ul>
         </div>
       </div>
-    </section>
 
-    <section class="section-dark">
-      <div class="container blog-cta">
-        <span class="section-tag">SMART RENTING</span>
-        <h2>Better information creates better rental decisions.</h2>
-        <p>
-          SmartApart combines apartment listings, inquiries, bookings, and admin management in one organized system.
-        </p>
+      <div class="footer-bottom">
+        <p>© 2026 SmartApart. All rights reserved.</p>
+        <p>Built with ❤ in Kosovo</p>
       </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="container footer-bottom">
-      <p>© 2026 SmartApart. All rights reserved.</p>
-      <p>Apartment Rental Management System</p>
     </div>
   </footer>
+
   <script>
-  document.addEventListener("DOMContentLoaded", function () {
-    const menuButtons = document.querySelectorAll(
-      ".menu-btn, .hamburger, .hamburger-btn, .mobile-menu-btn, #menuBtn, #hamburgerBtn"
-    );
+    // ---- HEADER SCROLL ----
+    const header = document.getElementById("siteHeader");
 
-    const menus = document.querySelectorAll(
-      ".mobile-menu, .nav-menu, .nav-links, .sidebar-menu, #mobileMenu, #navMenu"
-    );
+    window.addEventListener("scroll", () => {
+      header.classList.toggle("scrolled", window.scrollY > 60);
+    });
 
-    const menuLinks = document.querySelectorAll(
-      ".mobile-menu a, .nav-menu a, .nav-links a, .sidebar-menu a, #mobileMenu a, #navMenu a"
-    );
+    // ---- HAMBURGER MENU ----
+    const ham = document.getElementById("hamburger");
+    const nav = document.getElementById("siteNav");
 
-    function openMenu() {
-      menus.forEach(function (menu) {
-        menu.classList.add("active");
-        menu.classList.add("open");
-        menu.classList.add("show");
-      });
+    ham.addEventListener("click", () => {
+      ham.classList.toggle("open");
+      nav.classList.toggle("open");
+      document.body.classList.toggle("menu-open");
+    });
 
-      document.body.classList.add("menu-open");
+    // ---- BLOG CLICK FUNCTION ----
+    function openBlog(title) {
+      showMsg(`${title} selected. You can continue exploring related sections.`, "success");
     }
 
-    function closeMenu() {
-      menus.forEach(function (menu) {
-        menu.classList.remove("active");
-        menu.classList.remove("open");
-        menu.classList.remove("show");
-      });
+    // ---- MESSAGE BOX ----
+    function showMsg(text, type = "success") {
+      const box = document.getElementById("topMsg");
+      box.textContent = text;
+      box.className = `top-message-box show ${type}`;
 
-      document.body.classList.remove("menu-open");
+      setTimeout(() => {
+        box.className = "top-message-box";
+      }, 4000);
     }
 
-    menuButtons.forEach(function (button) {
-      button.addEventListener("click", function (event) {
-        event.stopPropagation();
-
-        let isOpen = false;
-
-        menus.forEach(function (menu) {
-          if (
-            menu.classList.contains("active") ||
-            menu.classList.contains("open") ||
-            menu.classList.contains("show")
-          ) {
-            isOpen = true;
-          }
-        });
-
-        if (isOpen) {
-          closeMenu();
-        } else {
-          openMenu();
+    // ---- REVEAL ANIMATION ----
+    const revealObs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add("revealed");
+          revealObs.unobserve(e.target);
         }
       });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll(".blog-card, .blog-extra-card, .cta-banner").forEach(el => {
+      el.classList.add("reveal-item");
+      revealObs.observe(el);
     });
+  </script>
 
-    menuLinks.forEach(function (link) {
-      link.addEventListener("click", function () {
-        closeMenu();
-      });
-    });
-
-    document.addEventListener("click", function (event) {
-      let clickedInsideMenu = false;
-      let clickedMenuButton = false;
-
-      menus.forEach(function (menu) {
-        if (menu.contains(event.target)) {
-          clickedInsideMenu = true;
-        }
-      });
-
-      menuButtons.forEach(function (button) {
-        if (button.contains(event.target)) {
-          clickedMenuButton = true;
-        }
-      });
-
-      if (!clickedInsideMenu && !clickedMenuButton) {
-        closeMenu();
-      }
-    });
-
-    document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape") {
-        closeMenu();
-      }
-    });
-  });
-</script>
 </body>
 </html>

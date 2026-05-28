@@ -1,44 +1,61 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const inquiryForm = document.getElementById("inquiry-form");
-  const inquiryMessage = document.getElementById("inquiry-message");
+  const inquiryForm = document.getElementById("inquiryForm");
+  const messageBox = document.getElementById("messageBox");
 
-  if (!inquiryForm) return;
+  function showMessage(message, type = "error") {
+    if (!messageBox) return;
 
-  inquiryForm.addEventListener("submit", async (event) => {
-    event.preventDefault();
+    messageBox.textContent = message;
+    messageBox.className = type;
+    messageBox.style.display = "block";
+  }
 
-    const name = document.getElementById("name").value.trim();
+  if (!inquiryForm) {
+    console.log("Inquiry form not found");
+    return;
+  }
+
+  inquiryForm.addEventListener("submit", async function (e) {
+    e.preventDefault();
+
+    const fullName = document.getElementById("fullName").value.trim();
     const email = document.getElementById("email").value.trim();
     const message = document.getElementById("message").value.trim();
 
-    if (!name || !email || !message) {
-      inquiryMessage.textContent = "Please fill in all fields.";
-      inquiryMessage.style.color = "red";
+    if (!fullName || !email || !message) {
+      showMessage("Please fill in all fields.", "error");
       return;
     }
 
     try {
-      const response = await fetch("/inquiries", {
+      const response = await fetch("http://localhost:5000/api/inquiries", {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
         },
-        body: JSON.stringify({ name, email, message })
+        body: JSON.stringify({
+          fullName: fullName,
+          email: email,
+          message: message
+        })
       });
 
-      const data = await response.json();
+      const text = await response.text();
+
+      let data = {};
+      if (text) {
+        data = JSON.parse(text);
+      }
 
       if (!response.ok) {
         throw new Error(data.message || "Failed to send inquiry.");
       }
 
-      inquiryMessage.textContent = "Inquiry sent successfully.";
-      inquiryMessage.style.color = "green";
+      showMessage(data.message || "Inquiry sent successfully!", "success");
       inquiryForm.reset();
+
     } catch (error) {
-      inquiryMessage.textContent = error.message || "Something went wrong.";
-      inquiryMessage.style.color = "red";
-      console.error(error);
+      showMessage(error.message || "Something went wrong. Please try again.", "error");
     }
   });
 });

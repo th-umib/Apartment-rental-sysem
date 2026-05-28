@@ -1,44 +1,47 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const loginForm = document.getElementById("admin-login-form");
+  const loginForm = document.getElementById("loginForm");
   const emailInput = document.getElementById("email");
   const passwordInput = document.getElementById("password");
+  const loginMessage = document.getElementById("loginMessage");
 
-  function showLoginMessage(message, type = "error") {
-    let box = document.getElementById("login-message");
+  function showMessage(message, type) {
+    if (!loginMessage) return;
 
-    if (!box) {
-      box = document.createElement("div");
-      box.id = "login-message";
-      box.style.marginTop = "14px";
-      box.style.fontWeight = "700";
-      loginForm.appendChild(box);
-    }
-
-    box.textContent = message;
-    box.style.color = type === "success" ? "#0f7a35" : "#dc2626";
+    loginMessage.textContent = message;
+    loginMessage.className = "admin-login-message " + type;
+    loginMessage.style.display = "block";
   }
 
-  if (!loginForm) return;
+  if (!loginForm) {
+    console.log("Login form not found");
+    return;
+  }
 
-  loginForm.addEventListener("submit", (event) => {
-    event.preventDefault();
+  loginForm.addEventListener("submit", function (e) {
+    e.preventDefault();
 
-    const email = emailInput ? emailInput.value.trim() : "";
-    const password = passwordInput ? passwordInput.value.trim() : "";
+    const email = emailInput.value.trim();
+    const password = passwordInput.value.trim();
 
-    if (email === "tringa.hyseni@umib.net" && password === "12345678") {
-      localStorage.setItem("smartapart_admin_logged_in", "true");
-      localStorage.setItem("smartapart_admin_email", email);
+    const adminEmail = "tringa.hyseni@umib.net";
+    const adminPassword = "12345678";
 
-      showLoginMessage("Login successful. Redirecting to dashboard...", "success");
-
-      setTimeout(() => {
-        window.location.href = "admin.html";
-      }, 500);
-
+    if (!email || !password) {
+      showMessage("Please fill in both email and password.", "error");
       return;
     }
 
-    showLoginMessage("Invalid email or password. Please try again.", "error");
+    if (email === adminEmail && password === adminPassword) {
+      showMessage("Login successful! Redirecting to dashboard...", "success");
+
+      localStorage.setItem("isAdminLoggedIn", "true");
+      localStorage.setItem("adminEmail", email);
+
+      setTimeout(() => {
+        window.location.href = "admin.html";
+      }, 900);
+    } else {
+      showMessage("Invalid email or password. Please try again.", "error");
+    }
   });
 });

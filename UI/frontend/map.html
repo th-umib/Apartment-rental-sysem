@@ -4,166 +4,109 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SmartApart | Map</title>
-  <link rel="stylesheet" href="./css/style.css" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
 
   <style>
-    .map-page {
-      background: #f5f8fc;
-      padding: 70px 8%;
+    .map-section {
+      padding: 80px 0;
+      background: var(--off-white);
     }
 
     .map-layout {
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 32px;
       align-items: stretch;
-      margin-top: 45px;
     }
 
-    .map-card,
-    .map-info {
-      background: #ffffff;
-      border: 1px solid #dce7f2;
-      border-radius: 24px;
-      box-shadow: 0 18px 45px rgba(15, 35, 70, 0.08);
+    .map-panel {
+      display: flex;
+      flex-direction: column;
+      min-height: 720px;
     }
 
-    .map-card {
-      padding: 32px;
-    }
-
-    .map-box {
-      position: relative;
-      min-height: 360px;
-      border-radius: 22px;
-      overflow: hidden;
-      background:
-        linear-gradient(135deg, rgba(25, 151, 206, 0.12) 25%, transparent 25%) -20px 0/40px 40px,
-        linear-gradient(225deg, rgba(25, 151, 206, 0.12) 25%, transparent 25%) -20px 0/40px 40px,
-        linear-gradient(315deg, rgba(25, 151, 206, 0.12) 25%, transparent 25%) 0 0/40px 40px,
-        linear-gradient(45deg, rgba(25, 151, 206, 0.12) 25%, #eaf6fc 25%) 0 0/40px 40px;
-      border: 2px dashed #9fd3f3;
-    }
-
-    .map-line {
-      position: absolute;
-      width: 70%;
-      height: 8px;
-      background: rgba(25, 151, 206, 0.18);
-      border-radius: 999px;
-      left: 15%;
-      top: 52%;
-      transform: rotate(-18deg);
-    }
-
-    .map-point {
-      position: absolute;
-      z-index: 2;
-      padding: 10px 14px;
-      border-radius: 999px;
-      background: #ffffff;
-      color: #17233c;
-      font-weight: 700;
-      box-shadow: 0 12px 28px rgba(25, 151, 206, 0.18);
-      border: 1px solid #c7e8f8;
-    }
-
-    .map-point::before {
-      content: "";
-      display: inline-block;
-      width: 12px;
-      height: 12px;
-      margin-right: 8px;
-      border-radius: 50%;
-      background: #1997ce;
-    }
-
-    .mitrovica {
-      left: 18%;
-      top: 25%;
-    }
-
-    .prishtina {
-      right: 25%;
-      top: 32%;
-    }
-
-    .peja {
-      left: 35%;
-      bottom: 30%;
-    }
-
-    .prizren {
-      right: 18%;
-      bottom: 24%;
+    .fake-map {
+      flex: 1;
+      min-height: 100%;
     }
 
     .map-info {
-      padding: 38px;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
     }
 
-    .map-info h2 {
-      font-size: 36px;
-      color: #17233c;
-      margin: 10px 0 16px;
+    .map-city-list {
+      flex: 1;
     }
 
-    .map-info p {
-      color: #50627d;
-      line-height: 1.8;
-      margin-bottom: 22px;
+    .map-city-card {
+      cursor: pointer;
     }
 
-    .info-list {
-      list-style: none;
-      padding: 0;
-      margin: 0 0 28px;
+    .map-pin {
+      cursor: pointer;
     }
 
-    .info-list li {
-      margin-bottom: 12px;
-      color: #17233c;
-      font-weight: 600;
+    .map-extra-box {
+      margin-top: 22px;
+      background: var(--blue-soft);
+      border: 1px solid rgba(26,110,245,0.15);
+      border-radius: var(--radius-md);
+      padding: 18px;
     }
 
-    .info-list li::before {
-      content: "✓";
-      margin-right: 10px;
-      color: #1997ce;
-      font-weight: 800;
+    .map-extra-box h3 {
+      font-family: var(--font-display);
+      color: var(--navy);
+      font-size: 20px;
+      margin-bottom: 8px;
     }
 
-    .primary-btn {
-      display: inline-block;
-      padding: 14px 24px;
-      border-radius: 14px;
-      background: #0a1f55;
-      color: #ffffff;
-      font-weight: 700;
-      text-decoration: none;
-      box-shadow: 0 12px 28px rgba(10, 31, 85, 0.18);
+    .map-extra-box p {
+      color: var(--gray-600);
+      font-size: 14px;
+      line-height: 1.7;
+      margin: 0;
     }
 
-    @media (max-width: 900px) {
-      .map-layout {
-        grid-template-columns: 1fr;
+    .map-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+    }
+
+    @media (max-width: 1000px) {
+      .map-panel {
+        min-height: 460px;
       }
 
-      .map-page {
-        padding: 50px 6%;
+      .map-info {
+        height: auto;
       }
     }
   </style>
 </head>
 
 <body>
-  <header class="site-header">
+
+  <div class="top-message-box" id="topMsg"></div>
+
+  <!-- ======= HEADER ======= -->
+  <header class="site-header" id="siteHeader">
     <a href="index.html" class="site-brand">
       <div class="site-brand-box">🏢</div>
-      <span class="site-brand-text">SmartApart</span>
+      <span class="site-brand-text">Smart<em>Apart</em></span>
     </a>
 
-    <nav class="site-nav">
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="site-nav" id="siteNav">
       <a href="index.html" class="site-nav-btn">Home</a>
       <a href="apartments.html" class="site-nav-btn">Apartments</a>
       <a href="map.html" class="site-nav-btn active">Map</a>
@@ -173,183 +116,272 @@
       <a href="about.html" class="site-nav-btn">About</a>
       <a href="bookings.html" class="site-nav-btn">Bookings</a>
       <a href="inquiries.html" class="site-nav-btn">Inquiries</a>
-      <a href="admin-login.html" class="site-nav-btn">Admin</a>
+      <a href="admin-login.html" class="site-nav-btn admin-btn">Admin</a>
     </nav>
   </header>
 
-  <main>
-    <section class="map-page">
-      <div class="section-intro">
-        <span class="section-label">Smart Search</span>
-        <h1>Explore Apartments by Location</h1>
-        <p>
-          View the main areas covered by SmartApart and choose the location
-          that best matches your rental needs.
-        </p>
+  <!-- ======= PAGE HERO ======= -->
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Interactive Map</span>
+      <h1>Explore Apartments by <em>Location</em></h1>
+      <p>
+        View apartment locations and explore the main cities where SmartApart listings are available.
+        This page helps users understand the area before choosing an apartment.
+      </p>
+    </div>
+  </section>
+
+  <!-- ======= MAP CONTENT ======= -->
+  <section class="map-section">
+    <div class="map-layout">
+
+      <div class="map-panel">
+        <div class="fake-map">
+          <div class="map-pin pin-one" onclick="goToCity('Pristina')">
+            <span>Pristina · 84 listings</span>
+          </div>
+
+          <div class="map-pin pin-two" onclick="goToCity('Prizren')">
+            <span>Prizren · 42 listings</span>
+          </div>
+
+          <div class="map-pin pin-three" onclick="goToCity('Peja')">
+            <span>Peja · 28 listings</span>
+          </div>
+
+          <div class="map-pin pin-four" onclick="goToCity('Mitrovica')">
+            <span>Mitrovica · 36 listings</span>
+          </div>
+        </div>
       </div>
 
-      <div class="map-layout">
-        <div class="map-card">
-          <div class="map-box">
-            <div class="map-line"></div>
-            <span class="map-point mitrovica">Mitrovica</span>
-            <span class="map-point prishtina">Prishtina</span>
-            <span class="map-point peja">Peja</span>
-            <span class="map-point prizren">Prizren</span>
+      <div class="map-info">
+        <h2>Find Apartments Near You</h2>
+        <p>
+          This map section gives users a quick visual overview of apartment locations.
+          By clicking a city, the user is redirected to the apartments page with that city selected.
+        </p>
+
+        <div class="map-city-list">
+          <div class="map-city-card" onclick="goToCity('Pristina')">
+            <h3>🏙 Pristina</h3>
+            <p>Modern apartments, central locations, business areas and student-friendly rentals.</p>
+          </div>
+
+          <div class="map-city-card" onclick="goToCity('Prizren')">
+            <h3>🏰 Prizren</h3>
+            <p>Cozy apartments near cultural areas, old town streets and calm neighborhoods.</p>
+          </div>
+
+          <div class="map-city-card" onclick="goToCity('Peja')">
+            <h3>⛰ Peja</h3>
+            <p>Spacious apartments close to nature, mountain views and family areas.</p>
+          </div>
+
+          <div class="map-city-card" onclick="goToCity('Mitrovica')">
+            <h3>🌉 Mitrovica</h3>
+            <p>Affordable apartments suitable for students, professionals and families.</p>
+          </div>
+
+          <div class="map-city-card" onclick="goToCity('Ferizaj')">
+            <h3>🚆 Ferizaj</h3>
+            <p>Good rental options near transport routes, shops and city services.</p>
+          </div>
+
+          <div class="map-city-card" onclick="goToCity('Gjilan')">
+            <h3>🌿 Gjilan</h3>
+            <p>Comfortable apartments in quiet neighborhoods with practical access to the city.</p>
           </div>
         </div>
 
-        <div class="map-info">
-          <span class="section-label">Coverage Areas</span>
-          <h2>Main Rental Areas</h2>
-
+        <div class="map-extra-box">
+          <h3>How this map helps users</h3>
           <p>
-            SmartApart helps users explore apartments across different cities,
-            compare locations, review prices, and make better rental decisions
-            before sending an inquiry or booking request.
+            The user can quickly compare cities, understand where listings are located,
+            and continue directly to apartment results filtered by the selected city.
           </p>
+        </div>
 
-          <ul class="info-list">
-            <li>Browse apartments by city and area</li>
-            <li>Compare locations before making a decision</li>
-            <li>Understand rental coverage more clearly</li>
-            <li>Send inquiries with more confidence</li>
-          </ul>
-
-          <a href="apartments.html" class="primary-btn">View Apartments</a>
+        <div class="map-actions">
+          <a href="apartments.html" class="btn btn-primary">View All Apartments</a>
+          <a href="inquiries.html" class="btn btn-outline-dark">Ask for Help</a>
         </div>
       </div>
-    </section>
-  </main>
 
+    </div>
+  </section>
+
+  <!-- ======= CITIES STRIP ======= -->
+  <section class="section-cities">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-eyebrow">Search by City</div>
+        <h2 class="section-h2">Choose a <em>Location</em></h2>
+        <p>Select one of the main cities and continue browsing apartments directly.</p>
+      </div>
+
+      <div class="cities-strip">
+        <div class="city-pill" onclick="goToCity('Pristina')">🏙 Pristina</div>
+        <div class="city-pill" onclick="goToCity('Prizren')">🏰 Prizren</div>
+        <div class="city-pill" onclick="goToCity('Peja')">⛰ Peja</div>
+        <div class="city-pill" onclick="goToCity('Mitrovica')">🌉 Mitrovica</div>
+        <div class="city-pill" onclick="goToCity('Ferizaj')">🚆 Ferizaj</div>
+        <div class="city-pill" onclick="goToCity('Gjilan')">🌿 Gjilan</div>
+        <div class="city-pill" onclick="goToCity('Gjakova')">🎨 Gjakova</div>
+        <div class="city-pill" onclick="goToCity('Vushtrri')">🏡 Vushtrri</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= CTA BANNER ======= -->
+  <section class="section-cta-banner">
+    <div class="container">
+      <div class="cta-banner">
+        <div class="cta-banner-content">
+          <h2>Need Help Finding <em>a Location?</em></h2>
+          <p>
+            Send an inquiry and our team will help you find an apartment based on your preferred city,
+            budget and personal needs.
+          </p>
+
+          <div class="cta-banner-actions">
+            <a href="apartments.html" class="btn btn-primary-lg">Browse Apartments</a>
+            <a href="inquiries.html" class="btn btn-ghost-lg">Send Inquiry</a>
+          </div>
+        </div>
+
+        <div class="cta-banner-visual">
+          <div class="cta-float-card">
+            <div class="cta-float-row">
+              <span class="cta-float-icon">📍</span>
+              <div>
+                <strong>Top Location</strong>
+                <span>Pristina Center</span>
+              </div>
+              <em>84</em>
+            </div>
+          </div>
+
+          <div class="cta-float-card cta-float-card-sm">
+            <div class="cta-float-row">
+              <span class="cta-float-icon">✓</span>
+              <div>
+                <strong>Verified Areas</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= FOOTER ======= -->
   <footer class="site-footer">
-    <div class="footer-grid">
-      <div>
-        <div class="footer-logo">🏢</div>
-        <h3>SmartApart</h3>
-        <p>
-          Modern apartment management platform for Mitrovica. Find your perfect
-          home with ease and confidence.
-        </p>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col footer-brand-col">
+          <div class="footer-brand">
+            <div class="site-brand-box">🏢</div>
+            <span class="site-brand-text">Smart<em>Apart</em></span>
+          </div>
+
+          <p>Kosovo's most trusted apartment rental platform. Modern homes, transparent pricing, real support.</p>
+
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook">f</a>
+            <a href="#" aria-label="Instagram">in</a>
+            <a href="#" aria-label="Twitter">𝕏</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="apartments.html">Apartments</a></li>
+            <li><a href="map.html">Map View</a></li>
+            <li><a href="pricing.html">Pricing Plans</a></li>
+            <li><a href="bookings.html">Bookings</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="agents.html">Our Agents</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="inquiries.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Cookie Policy</a></li>
+          </ul>
+        </div>
       </div>
 
-      <div>
-        <h3>Quick Links</h3>
-        <a href="apartments.html">Browse Apartments</a>
-        <a href="about.html">About Us</a>
-        <a href="inquiries.html">Inquiries</a>
-        <a href="bookings.html">Bookings</a>
-      </div>
-
-      <div>
-        <h3>Contact Info</h3>
-        <p>Rruga Mbretëresha Teutë, Mitrovicë</p>
-        <p>40000, Kosovo</p>
-        <p>+383 44 123 456</p>
-        <p>info@smartapart.com</p>
-      </div>
-
-      <div>
-        <h3>Stay Updated</h3>
-        <p>Get notified about new apartment listings.</p>
-        <form class="footer-form">
-          <input type="email" placeholder="Your email" />
-          <button type="button">→</button>
-        </form>
+      <div class="footer-bottom">
+        <p>© 2026 SmartApart. All rights reserved.</p>
+        <p>Built with ❤ in Kosovo</p>
       </div>
     </div>
   </footer>
+
   <script>
-  document.addEventListener("DOMContentLoaded", function () {
-    const menuButtons = document.querySelectorAll(
-      ".menu-btn, .hamburger, .hamburger-btn, .mobile-menu-btn, #menuBtn, #hamburgerBtn"
-    );
+    // ---- HEADER SCROLL ----
+    const header = document.getElementById("siteHeader");
 
-    const menus = document.querySelectorAll(
-      ".mobile-menu, .nav-menu, .nav-links, .sidebar-menu, #mobileMenu, #navMenu"
-    );
+    window.addEventListener("scroll", () => {
+      header.classList.toggle("scrolled", window.scrollY > 60);
+    });
 
-    const menuLinks = document.querySelectorAll(
-      ".mobile-menu a, .nav-menu a, .nav-links a, .sidebar-menu a, #mobileMenu a, #navMenu a"
-    );
+    // ---- HAMBURGER MENU ----
+    const ham = document.getElementById("hamburger");
+    const nav = document.getElementById("siteNav");
 
-    function openMenu() {
-      menus.forEach(function (menu) {
-        menu.classList.add("active");
-        menu.classList.add("open");
-        menu.classList.add("show");
-      });
+    ham.addEventListener("click", () => {
+      ham.classList.toggle("open");
+      nav.classList.toggle("open");
+      document.body.classList.toggle("menu-open");
+    });
 
-      document.body.classList.add("menu-open");
+    // ---- CITY REDIRECT ----
+    function goToCity(city) {
+      window.location.href = `apartments.html?q=${encodeURIComponent(city)}`;
     }
 
-    function closeMenu() {
-      menus.forEach(function (menu) {
-        menu.classList.remove("active");
-        menu.classList.remove("open");
-        menu.classList.remove("show");
-      });
+    // ---- MESSAGE BOX ----
+    function showMsg(text, type = "success") {
+      const box = document.getElementById("topMsg");
+      box.textContent = text;
+      box.className = `top-message-box show ${type}`;
 
-      document.body.classList.remove("menu-open");
+      setTimeout(() => {
+        box.className = "top-message-box";
+      }, 4000);
     }
 
-    menuButtons.forEach(function (button) {
-      button.addEventListener("click", function (event) {
-        event.stopPropagation();
-
-        let isOpen = false;
-
-        menus.forEach(function (menu) {
-          if (
-            menu.classList.contains("active") ||
-            menu.classList.contains("open") ||
-            menu.classList.contains("show")
-          ) {
-            isOpen = true;
-          }
-        });
-
-        if (isOpen) {
-          closeMenu();
-        } else {
-          openMenu();
+    // ---- REVEAL ANIMATION ----
+    const revealObs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add("revealed");
+          revealObs.unobserve(e.target);
         }
       });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll(".map-panel, .map-info, .map-city-card, .city-pill, .cta-banner").forEach(el => {
+      el.classList.add("reveal-item");
+      revealObs.observe(el);
     });
+  </script>
 
-    menuLinks.forEach(function (link) {
-      link.addEventListener("click", function () {
-        closeMenu();
-      });
-    });
-
-    document.addEventListener("click", function (event) {
-      let clickedInsideMenu = false;
-      let clickedMenuButton = false;
-
-      menus.forEach(function (menu) {
-        if (menu.contains(event.target)) {
-          clickedInsideMenu = true;
-        }
-      });
-
-      menuButtons.forEach(function (button) {
-        if (button.contains(event.target)) {
-          clickedMenuButton = true;
-        }
-      });
-
-      if (!clickedInsideMenu && !clickedMenuButton) {
-        closeMenu();
-      }
-    });
-
-    document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape") {
-        closeMenu();
-      }
-    });
-  });
-</script>
 </body>
 </html>

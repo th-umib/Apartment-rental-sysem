@@ -1,245 +1,527 @@
-if (localStorage.getItem("smartapart_admin_logged_in") !== "true") {
+const API_URL = "http://localhost:3000/apartments";
+
+let apartments = [];
+let activity = [];
+
+document.addEventListener("DOMContentLoaded", () => {
+  const isLoggedIn = localStorage.getItem("isAdminLoggedIn");
+
+  if (isLoggedIn !== "true") {
+    window.location.href = "admin-login.html";
+    return;
+  }
+
+  document.getElementById("apartment-form").addEventListener("submit", handleSaveApartment);
+  document.getElementById("adminSearch").addEventListener("input", renderApartments);
+  document.getElementById("availabilityFilter").addEventListener("change", renderApartments);
+  document.getElementById("cityFilter").addEventListener("change", renderApartments);
+
+  loadActivity();
+  loadApartments();
+});
+
+function logoutAdmin() {
+  localStorage.removeItem("isAdminLoggedIn");
+  localStorage.removeItem("adminEmail");
   window.location.href = "admin-login.html";
 }
 
-document.addEventListener("DOMContentLoaded", () => {
-  const API_BASE_URL = "http://localhost:3000";
+function scrollToSection(id) {
+  document.getElementById(id).scrollIntoView({ behavior: "smooth", block: "start" });
+}
 
-  const apartmentForm = document.getElementById("apartment-form");
-  const apartmentsList = document.getElementById("admin-apartments-list");
-  const totalApartments = document.getElementById("total-apartments");
-  const aptCountLabel = document.getElementById("apt-count-label");
+function openApartmentModal(mode = "add") {
+  const modal = document.getElementById("apartmentModal");
+  modal.classList.add("open");
 
-  const apartmentIdInput = document.getElementById("apartment-id");
-  const titleInput = document.getElementById("title");
-  const cityInput = document.getElementById("city");
-  const addressInput = document.getElementById("address");
-  const priceInput = document.getElementById("price");
-  const saveApartmentBtn = document.getElementById("save-apartment-btn");
-  const formSectionTitle = document.getElementById("form-section-title");
+  if (mode === "add") {
+    resetForm();
+    document.getElementById("modalTitle").textContent = "Add New Apartment";
+    document.getElementById("saveBtn").textContent = "Save Apartment";
+  }
+}
 
-  function ensureMessageBox() {
-    let box = document.getElementById("top-message-box");
+function closeApartmentModal() {
+  document.getElementById("apartmentModal").classList.remove("open");
+}
 
-    if (!box) {
-      box = document.createElement("div");
-      box.id = "top-message-box";
-      box.className = "top-message-box";
-      document.body.appendChild(box);
+function showMessage(message, type = "success") {
+  const box = document.getElementById("apartment-message");
+  box.textContent = message;
+  box.className = `admin-message ${type}`;
+
+  setTimeout(() => {
+    box.textContent = "";
+    box.className = "admin-message";
+  }, 3500);
+}
+
+function addActivity(text) {
+  const item = {
+    text,
+    time: new Date().toLocaleString()
+  };
+
+  activity.unshift(item);
+  activity = activity.slice(0, 8);
+  localStorage.setItem("adminActivity", JSON.stringify(activity));
+  renderActivity();
+}
+
+function loadActivity() {
+  const saved = localStorage.getItem("adminActivity");
+  activity = saved ? JSON.parse(saved) : [];
+  renderActivity();
+}
+
+function renderActivity() {
+  const list = document.getElementById("activityList");
+
+  if (!activity.length) {
+    list.innerHTML = `
+      <div class="activity-item">
+        <div class="activity-dot"></div>
+        <div>
+          <strong>No activity yet</strong>
+          <span>Start by adding or editing an apartment.</span>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  list.innerHTML = activity.map(item => `
+    <div class="activity-item">
+      <div class="activity-dot"></div>
+      <div>
+        <strong>${escapeHtml(item.text)}</strong>
+        <span>${escapeHtml(item.time)}</span>
+      </div>
+    </div>
+  `).join("");
+}
+
+async function safeJson(response) {
+  const text = await response.text();
+
+  if (!text) return {};
+
+  try {
+    return JSON.parse(text);
+  } catch {
+    return {};
+  }
+}
+
+async function loadApartments() {
+  const table = document.getElementById("adminApartmentsTable");
+
+  table.innerHTML = `
+    <tr>
+      <td colspan="6" class="empty-admin">Loading apartments...</td>
+    </tr>
+  `;
+
+  try {
+    const response = await fetch(API_URL);
+    const data = await safeJson(response);
+
+    if (!response.ok) {
+      throw new Error(data.message || "Failed to load apartments.");
     }
 
-    return box;
+    apartments = Array.isArray(data) ? data : [];
+
+    updateCityFilter();
+    renderApartments();
+    updateStats();
+    renderCharts();
+  } catch (error) {
+    table.innerHTML = `
+      <tr>
+        <td colspan="6" class="empty-admin">
+          Backend connection failed. Run <strong>npm start</strong> and make sure backend is on port 3000.
+        </td>
+      </tr>
+    `;
+    console.error(error);
+  }
+}
+
+function updateCityFilter() {
+  const cityFilter = document.getElementById("cityFilter");
+  const currentValue = cityFilter.value;
+
+  const cities = [...new Set(apartments.map(a => a.city).filter(Boolean))].sort();
+
+  cityFilter.innerHTML = `<option value="all">All Cities</option>` + cities.map(city => {
+    return `<option value="${escapeHtml(city)}">${escapeHtml(city)}</option>`;
+  }).join("");
+
+  cityFilter.value = cities.includes(currentValue) ? currentValue : "all";
+}
+
+function getFormData() {
+  return {
+    title: document.getElementById("title").value.trim(),
+    city: document.getElementById("city").value.trim(),
+    address: document.getElementById("address").value.trim(),
+    price_per_month: Number(document.getElementById("price_per_month").value),
+    bedrooms: Number(document.getElementById("bedrooms").value),
+    bathrooms: Number(document.getElementById("bathrooms").value),
+    size_m2: Number(document.getElementById("size_m2").value),
+    image_url: document.getElementById("image_url").value.trim(),
+    description: document.getElementById("description").value.trim(),
+    is_available: document.getElementById("is_available").value === "true"
+  };
+}
+
+function validateApartment(data) {
+  if (!data.title || !data.city || !data.address || !data.description) {
+    return "Please fill all required text fields.";
   }
 
-  function showTopMessage(message, type = "success") {
-    const box = ensureMessageBox();
-
-    box.textContent = message;
-    box.className = `top-message-box ${type} show`;
-
-    setTimeout(() => {
-      box.classList.remove("show");
-    }, 3000);
+  if (!data.price_per_month || data.price_per_month <= 0) {
+    return "Price must be greater than 0.";
   }
 
-  function resetForm() {
-    if (apartmentForm) apartmentForm.reset();
-    if (apartmentIdInput) apartmentIdInput.value = "";
-    if (saveApartmentBtn) saveApartmentBtn.textContent = "+ Add Apartment";
-    if (formSectionTitle) formSectionTitle.textContent = "Add New Apartment";
+  if (data.bedrooms < 0 || data.bathrooms < 0) {
+    return "Bedrooms and bathrooms must be valid.";
   }
 
-  async function readJsonResponse(response) {
-    const text = await response.text();
+  if (!data.size_m2 || data.size_m2 <= 0) {
+    return "Size must be greater than 0.";
+  }
 
-    try {
-      return text ? JSON.parse(text) : {};
-    } catch {
-      return {};
+  return null;
+}
+
+async function handleSaveApartment(e) {
+  e.preventDefault();
+
+  const id = document.getElementById("apartment-id").value;
+  const data = getFormData();
+  const error = validateApartment(data);
+
+  if (error) {
+    showMessage(error, "error");
+    return;
+  }
+
+  try {
+    const url = id ? `${API_URL}/${id}` : API_URL;
+    const method = id ? "PUT" : "POST";
+
+    const response = await fetch(url, {
+      method,
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(data)
+    });
+
+    const result = await safeJson(response);
+
+    if (!response.ok) {
+      throw new Error(result.message || "Failed to save apartment.");
     }
-  }
 
-  function getPrice(apartment) {
-    return (
-      apartment.price_per_month ??
-      apartment.price ??
-      apartment.price_per_night ??
-      "0.00"
-    );
-  }
-
-  function renderApartments(apartments) {
-    if (!apartmentsList) return;
-
-    if (!Array.isArray(apartments) || apartments.length === 0) {
-      apartmentsList.innerHTML =
-        '<p style="font-size:13px; color:var(--text-muted);">No apartments loaded yet.</p>';
-
-      if (totalApartments) totalApartments.textContent = "0";
-      if (aptCountLabel) aptCountLabel.textContent = "(0 apartments)";
-      return;
+    if (id) {
+      addActivity(`Updated apartment: ${data.title}`);
+      showMessage("Apartment updated successfully. Public page is updated too.", "success");
+    } else {
+      addActivity(`Added apartment: ${data.title}`);
+      showMessage("Apartment added successfully. It now appears in public listings.", "success");
     }
 
-    if (totalApartments) totalApartments.textContent = apartments.length;
-    if (aptCountLabel) aptCountLabel.textContent = `(${apartments.length} apartments)`;
+    closeApartmentModal();
+    resetForm();
+    await loadApartments();
+  } catch (error) {
+    showMessage(error.message || "Something went wrong.", "error");
+    console.error(error);
+  }
+}
 
-    apartmentsList.innerHTML = apartments
-      .map((apartment) => {
-        return `
-          <div class="admin-item">
-            <h3>${apartment.title || "Untitled Apartment"}</h3>
-            <p><strong>City:</strong> ${apartment.city || "Not specified"}</p>
-            <p><strong>Address:</strong> ${apartment.address || "Not specified"}</p>
-            <p><strong>Price:</strong> €${getPrice(apartment)}</p>
+function renderApartments() {
+  const table = document.getElementById("adminApartmentsTable");
+  const search = document.getElementById("adminSearch").value.toLowerCase();
+  const availability = document.getElementById("availabilityFilter").value;
+  const city = document.getElementById("cityFilter").value;
 
-            <div class="admin-item-actions">
-              <button type="button" class="edit-btn" data-id="${apartment.id}">
-                Edit
-              </button>
-              <button type="button" class="delete-btn" data-id="${apartment.id}">
-                Delete
-              </button>
+  let filtered = [...apartments];
+
+  if (search) {
+    filtered = filtered.filter(apt => {
+      return (
+        String(apt.title || "").toLowerCase().includes(search) ||
+        String(apt.city || "").toLowerCase().includes(search) ||
+        String(apt.address || "").toLowerCase().includes(search)
+      );
+    });
+  }
+
+  if (availability === "available") {
+    filtered = filtered.filter(apt => apt.is_available === true);
+  }
+
+  if (availability === "unavailable") {
+    filtered = filtered.filter(apt => apt.is_available === false);
+  }
+
+  if (city !== "all") {
+    filtered = filtered.filter(apt => apt.city === city);
+  }
+
+  if (!filtered.length) {
+    table.innerHTML = `
+      <tr>
+        <td colspan="6" class="empty-admin">No apartments found.</td>
+      </tr>
+    `;
+    return;
+  }
+
+  table.innerHTML = filtered.map(apt => {
+    const image = apt.image_url || "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=400&q=80";
+    const available = apt.is_available === true;
+
+    return `
+      <tr>
+        <td>
+          <div class="apt-mini">
+            <img class="apt-thumb" src="${escapeHtml(image)}" alt="Apartment">
+            <div>
+              <h4>${escapeHtml(apt.title || "Untitled Apartment")}</h4>
+              <span>${escapeHtml(apt.address || "No address")}</span>
             </div>
           </div>
-        `;
-      })
-      .join("");
+        </td>
 
-    document.querySelectorAll(".edit-btn").forEach((button) => {
-      button.addEventListener("click", () => {
-        const apartment = apartments.find(
-          (item) => String(item.id) === String(button.dataset.id)
-        );
+        <td>${escapeHtml(apt.city || "-")}</td>
+        <td><strong>€${Number(apt.price_per_month || 0)}</strong>/mo</td>
+        <td>${Number(apt.size_m2 || 0)} m²</td>
 
-        if (!apartment) {
-          showTopMessage("Apartment could not be loaded for editing.", "error");
-          return;
-        }
+        <td>
+          <span class="status-pill ${available ? "available" : "unavailable"}">
+            ${available ? "Available" : "Unavailable"}
+          </span>
+        </td>
 
-        if (apartmentIdInput) apartmentIdInput.value = apartment.id;
-        if (titleInput) titleInput.value = apartment.title || "";
-        if (cityInput) cityInput.value = apartment.city || "";
-        if (addressInput) addressInput.value = apartment.address || "";
-        if (priceInput) priceInput.value = getPrice(apartment);
+        <td>
+          <div class="table-actions">
+            <button class="icon-btn edit" onclick="editApartment(${apt.id})">Edit</button>
+            <button class="icon-btn toggle" onclick="toggleAvailability(${apt.id})">
+              ${available ? "Hide" : "Show"}
+            </button>
+            <button class="icon-btn delete" onclick="deleteApartment(${apt.id})">Delete</button>
+          </div>
+        </td>
+      </tr>
+    `;
+  }).join("");
+}
 
-        if (saveApartmentBtn) saveApartmentBtn.textContent = "Update Apartment";
-        if (formSectionTitle) formSectionTitle.textContent = "Update Apartment";
+function editApartment(id) {
+  const apt = apartments.find(item => Number(item.id) === Number(id));
 
-        window.scrollTo({ top: 0, behavior: "smooth" });
-
-        showTopMessage(
-          "Apartment loaded for editing. You can now update the details.",
-          "success"
-        );
-      });
-    });
-
-    document.querySelectorAll(".delete-btn").forEach((button) => {
-      button.addEventListener("click", async () => {
-        const apartmentId = button.dataset.id;
-
-        if (!confirm("Are you sure you want to delete this apartment?")) {
-          return;
-        }
-
-        try {
-          const response = await fetch(`${API_BASE_URL}/apartments/${apartmentId}`, {
-            method: "DELETE",
-          });
-
-          const result = await readJsonResponse(response);
-
-          if (!response.ok) {
-            throw new Error(result.message || "Failed to delete apartment.");
-          }
-
-          showTopMessage("Apartment deleted successfully.", "success");
-          resetForm();
-          await loadApartments();
-        } catch (error) {
-          showTopMessage(
-            error.message || "Something went wrong while deleting the apartment.",
-            "error"
-          );
-        }
-      });
-    });
+  if (!apt) {
+    showMessage("Apartment not found.", "error");
+    return;
   }
 
-  async function loadApartments() {
-    try {
-      const response = await fetch(`${API_BASE_URL}/apartments`);
+  document.getElementById("apartment-id").value = apt.id;
+  document.getElementById("title").value = apt.title || "";
+  document.getElementById("city").value = apt.city || "";
+  document.getElementById("address").value = apt.address || "";
+  document.getElementById("price_per_month").value = apt.price_per_month || "";
+  document.getElementById("bedrooms").value = apt.bedrooms || "";
+  document.getElementById("bathrooms").value = apt.bathrooms || "";
+  document.getElementById("size_m2").value = apt.size_m2 || "";
+  document.getElementById("image_url").value = apt.image_url || "";
+  document.getElementById("description").value = apt.description || "";
+  document.getElementById("is_available").value = apt.is_available === true ? "true" : "false";
 
-      if (!response.ok) {
-        throw new Error("Failed to load apartments.");
-      }
+  document.getElementById("modalTitle").textContent = "Update Apartment";
+  document.getElementById("saveBtn").textContent = "Update Apartment";
 
-      const apartments = await response.json();
-      renderApartments(apartments);
-    } catch (error) {
-      if (apartmentsList) {
-        apartmentsList.innerHTML =
-          '<p style="font-size:13px; color:var(--text-muted);">Unable to load apartments. Make sure the backend server is running.</p>';
-      }
+  document.getElementById("apartmentModal").classList.add("open");
+}
 
-      showTopMessage(
-        error.message || "Something went wrong while loading apartments.",
-        "error"
-      );
+async function toggleAvailability(id) {
+  const apt = apartments.find(item => Number(item.id) === Number(id));
+
+  if (!apt) {
+    showMessage("Apartment not found.", "error");
+    return;
+  }
+
+  const updatedData = {
+    ...apt,
+    is_available: !apt.is_available
+  };
+
+  try {
+    const response = await fetch(`${API_URL}/${id}`, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(updatedData)
+    });
+
+    const result = await safeJson(response);
+
+    if (!response.ok) {
+      throw new Error(result.message || "Failed to update availability.");
     }
+
+    addActivity(`${updatedData.is_available ? "Showed" : "Hid"} apartment: ${apt.title}`);
+    showMessage("Availability updated successfully.", "success");
+
+    await loadApartments();
+  } catch (error) {
+    showMessage(error.message || "Failed to update availability.", "error");
+    console.error(error);
   }
+}
 
-  if (apartmentForm) {
-    apartmentForm.addEventListener("submit", async (event) => {
-      event.preventDefault();
+async function deleteApartment(id) {
+  const apt = apartments.find(item => Number(item.id) === Number(id));
+  const title = apt ? apt.title : "apartment";
 
-      const apartmentId = apartmentIdInput ? apartmentIdInput.value.trim() : "";
-      const isEditing = apartmentId !== "";
+  const confirmed = confirm(`Are you sure you want to delete "${title}"?`);
 
-      const apartmentData = {
-        title: titleInput ? titleInput.value.trim() : "",
-        city: cityInput ? cityInput.value.trim() : "",
-        address: addressInput ? addressInput.value.trim() : "",
-        price_per_month: priceInput ? Number(priceInput.value) : 0,
-      };
+  if (!confirmed) return;
 
-      try {
-        const response = await fetch(
-          isEditing
-            ? `${API_BASE_URL}/apartments/${apartmentId}`
-            : `${API_BASE_URL}/apartments`,
-          {
-            method: isEditing ? "PUT" : "POST",
-            headers: {
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify(apartmentData),
-          }
-        );
-
-        const result = await readJsonResponse(response);
-
-        if (!response.ok) {
-          throw new Error(result.message || "Failed to save apartment.");
-        }
-
-        showTopMessage(
-          isEditing
-            ? "Apartment updated successfully."
-            : "Apartment added successfully.",
-          "success"
-        );
-
-        resetForm();
-        await loadApartments();
-      } catch (error) {
-        showTopMessage(
-          error.message || "Something went wrong while saving the apartment.",
-          "error"
-        );
-      }
+  try {
+    const response = await fetch(`${API_URL}/${id}`, {
+      method: "DELETE"
     });
+
+    const result = await safeJson(response);
+
+    if (!response.ok) {
+      throw new Error(result.message || "Failed to delete apartment.");
+    }
+
+    addActivity(`Deleted apartment: ${title}`);
+    showMessage("Apartment deleted successfully. Public page is updated too.", "success");
+
+    await loadApartments();
+  } catch (error) {
+    showMessage(error.message || "Failed to delete apartment.", "error");
+    console.error(error);
+  }
+}
+
+function resetForm() {
+  const form = document.getElementById("apartment-form");
+  form.reset();
+
+  document.getElementById("apartment-id").value = "";
+  document.getElementById("is_available").value = "true";
+  document.getElementById("modalTitle").textContent = "Add New Apartment";
+  document.getElementById("saveBtn").textContent = "Save Apartment";
+}
+
+function updateStats() {
+  const total = apartments.length;
+  const available = apartments.filter(a => a.is_available === true).length;
+  const unavailable = total - available;
+
+  const totalPrice = apartments.reduce((sum, apt) => {
+    return sum + Number(apt.price_per_month || 0);
+  }, 0);
+
+  const avg = total ? Math.round(totalPrice / total) : 0;
+
+  document.getElementById("totalApartments").textContent = total;
+  document.getElementById("availableApartments").textContent = available;
+  document.getElementById("unavailableApartments").textContent = unavailable;
+  document.getElementById("averagePrice").textContent = `€${avg}`;
+}
+
+function renderCharts() {
+  renderCityChart();
+  renderPriceChart();
+}
+
+function renderCityChart() {
+  const chart = document.getElementById("cityChart");
+  const counts = {};
+
+  apartments.forEach(apt => {
+    const city = apt.city || "Unknown";
+    counts[city] = (counts[city] || 0) + 1;
+  });
+
+  const entries = Object.entries(counts);
+
+  if (!entries.length) {
+    chart.innerHTML = `<p>No city data available.</p>`;
+    return;
   }
 
-  loadApartments();
-});
+  const max = Math.max(...entries.map(item => item[1]), 1);
+
+  chart.innerHTML = entries.map(([city, count]) => {
+    const width = (count / max) * 100;
+
+    return `
+      <div class="bar-row">
+        <span>${escapeHtml(city)}</span>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:${width}%"></div>
+        </div>
+        <strong>${count}</strong>
+      </div>
+    `;
+  }).join("");
+}
+
+function renderPriceChart() {
+  const chart = document.getElementById("priceChart");
+
+  const categories = {
+    "€0-200": 0,
+    "€201-400": 0,
+    "€401-700": 0,
+    "€700+": 0
+  };
+
+  apartments.forEach(apt => {
+    const price = Number(apt.price_per_month || 0);
+
+    if (price <= 200) categories["€0-200"]++;
+    else if (price <= 400) categories["€201-400"]++;
+    else if (price <= 700) categories["€401-700"]++;
+    else categories["€700+"]++;
+  });
+
+  const entries = Object.entries(categories);
+  const max = Math.max(...entries.map(item => item[1]), 1);
+
+  chart.innerHTML = entries.map(([range, count]) => {
+    const width = (count / max) * 100;
+
+    return `
+      <div class="bar-row">
+        <span>${range}</span>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:${width}%"></div>
+        </div>
+        <strong>${count}</strong>
+      </div>
+    `;
+  }).join("");
+}
+
+function escapeHtml(value) {
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+}

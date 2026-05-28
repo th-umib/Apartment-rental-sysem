@@ -1,293 +1,423 @@
 <!DOCTYPE html>
-<html lang="sq">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
   <title>SmartApart | Admin Login</title>
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: Arial, sans-serif;
+    .admin-login-page {
+      min-height: 100vh;
+      max-height: 100vh;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      background: var(--off-white);
     }
 
-    body {
-      min-height: 100vh;
-      background: linear-gradient(135deg, #0f172a, #1e3a8a, #38bdf8);
+    .admin-login-left {
+      position: relative;
+      overflow: hidden;
+      padding: 28px 44px;
+      color: #fff;
+      background:
+        linear-gradient(145deg, rgba(7, 20, 55, 0.93), rgba(17, 80, 180, 0.82)),
+        url("https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1400&q=80")
+        center/cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .admin-login-overlay {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 70%, rgba(26, 110, 245, 0.18), transparent 60%);
+    }
+
+    .admin-login-brand,
+    .admin-login-info {
+      position: relative;
+      z-index: 2;
+    }
+
+    .admin-login-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .admin-login-brand .site-brand-box {
+      width: 38px;
+      height: 38px;
+      font-size: 18px;
+    }
+
+    .admin-login-brand .site-brand-text {
+      font-size: 23px;
+      color: #fff;
+    }
+
+    .admin-login-info {
+      max-width: 560px;
+      margin-bottom: 18px;
+    }
+
+    .admin-login-info .eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(200, 218, 255, 0.9);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .admin-login-info h1 {
+      font-family: var(--font-display);
+      font-size: 46px;
+      line-height: 1.06;
+      margin: 10px 0 12px;
+      letter-spacing: -1.5px;
+      color: #fff;
+    }
+
+    .admin-login-info h1 em {
+      color: var(--blue);
+      font-style: italic;
+    }
+
+    .admin-login-info p {
+      color: rgba(220, 235, 255, 0.88);
+      font-size: 15.5px;
+      line-height: 1.55;
+      max-width: 520px;
+    }
+
+    .admin-login-features {
+      display: grid;
+      gap: 9px;
+      margin-top: 18px;
+    }
+
+    .admin-login-features div {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 13px;
+      padding: 11px 16px;
+      font-weight: 600;
+      font-size: 14px;
+      backdrop-filter: blur(10px);
+    }
+
+    .admin-login-right {
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 24px 28px;
     }
 
-    .login-box {
+    .admin-login-card {
       width: 100%;
-      max-width: 430px;
-      background: #ffffff;
-      border-radius: 20px;
-      padding: 38px;
-      box-shadow: 0 25px 60px rgba(15, 23, 42, 0.35);
+      max-width: 470px;
+      background: #fff;
+      border: 1px solid var(--gray-200);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: var(--shadow-xl);
     }
 
-    .logo {
-      text-align: center;
-      margin-bottom: 28px;
+    .admin-login-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--blue);
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 10px;
+      transition: var(--transition);
     }
 
-    .logo h1 {
-      color: #0f172a;
-      font-size: 32px;
-      margin-bottom: 8px;
+    .admin-login-back:hover {
+      color: var(--blue-hover);
+      transform: translateX(-3px);
     }
 
-    .logo span {
-      color: #2563eb;
+    .admin-login-header {
+      margin: 12px 0 20px;
     }
 
-    .logo p {
-      color: #64748b;
+    .admin-login-header .section-eyebrow {
+      margin-bottom: 12px;
+    }
+
+    .admin-login-header h2 {
+      font-family: var(--font-display);
+      font-size: 34px;
+      color: var(--navy);
+      margin: 6px 0;
+      letter-spacing: -1px;
+      font-weight: 700;
+    }
+
+    .admin-login-header p {
+      color: var(--gray-400);
       font-size: 14px;
+      line-height: 1.5;
     }
 
-    .message {
-      display: none;
-      padding: 13px;
-      border-radius: 10px;
-      margin-bottom: 18px;
-      font-weight: bold;
-      text-align: center;
-      font-size: 14px;
-    }
-
-    .message.success {
-      display: block;
-      background: #dcfce7;
-      color: #166534;
-      border: 1px solid #86efac;
-    }
-
-    .message.error {
-      display: block;
-      background: #fee2e2;
-      color: #991b1b;
-      border: 1px solid #fca5a5;
+    .admin-login-form {
+      display: grid;
+      gap: 13px;
     }
 
     .form-group {
-      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
 
-    label {
-      display: block;
-      margin-bottom: 7px;
-      color: #334155;
-      font-weight: bold;
+    .form-group label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gray-800);
+      letter-spacing: 0.3px;
+    }
+
+    .form-group input {
+      padding: 12px 15px;
+      border: 1.5px solid var(--gray-200);
+      border-radius: 12px;
       font-size: 14px;
-    }
-
-    input {
-      width: 100%;
-      padding: 13px 14px;
-      border-radius: 10px;
-      border: 1px solid #cbd5e1;
-      font-size: 15px;
+      color: var(--gray-800);
+      background: #fff;
       outline: none;
+      transition: var(--transition);
     }
 
-    input:focus {
-      border-color: #2563eb;
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    .form-group input:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(26, 110, 245, 0.1);
     }
 
-    .login-btn {
+    .admin-login-btn {
       width: 100%;
-      padding: 14px;
+      margin-top: 4px;
+      padding: 13px;
+      background: var(--blue);
+      color: #fff;
       border: none;
-      background: #2563eb;
-      color: white;
-      border-radius: 10px;
-      font-size: 16px;
-      font-weight: bold;
+      border-radius: 13px;
+      font-size: 15px;
+      font-weight: 700;
       cursor: pointer;
-      transition: 0.2s;
-      margin-top: 8px;
+      transition: var(--transition);
+      box-shadow: 0 4px 16px rgba(26, 110, 245, 0.28);
     }
 
-    .login-btn:hover {
-      background: #1d4ed8;
-      transform: translateY(-1px);
+    .admin-login-btn:hover {
+      background: var(--blue-hover);
+      transform: translateY(-2px);
     }
 
-    .back-link {
-      margin-top: 22px;
+    .admin-login-message {
+      min-height: 20px;
+      padding: 13px 15px;
+      border-radius: 13px;
+      font-weight: 700;
+      font-size: 13px;
+      display: none;
+    }
+
+    .admin-login-message.success,
+    #loginMessage.success {
+      display: block;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+
+    .admin-login-message.error,
+    #loginMessage.error {
+      display: block;
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+
+    .admin-login-demo-box {
+      margin-top: 16px;
+      background: var(--gray-100);
+      border: 1px solid var(--gray-200);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .admin-login-demo-box h4 {
+      color: var(--navy);
+      font-size: 14px;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .admin-login-demo-box p {
+      color: var(--gray-600);
+      font-size: 13px;
+      margin-bottom: 5px;
+      line-height: 1.45;
+    }
+
+    .admin-login-demo-box strong {
+      color: var(--navy);
+    }
+
+    .admin-login-small-note {
+      margin-top: 12px;
+      color: var(--gray-400);
+      font-size: 12px;
+      line-height: 1.5;
       text-align: center;
     }
 
-    .back-link a {
-      color: #2563eb;
-      font-size: 14px;
-      font-weight: bold;
-      text-decoration: none;
+    @media (max-width: 1000px) {
+      .admin-login-page {
+        grid-template-columns: 1fr;
+        max-height: none;
+        overflow: auto;
+      }
+
+      .admin-login-left {
+        min-height: 360px;
+      }
+
+      .admin-login-info {
+        margin-top: 40px;
+      }
     }
 
-    .back-link a:hover {
-      text-decoration: underline;
+    @media (max-width: 600px) {
+      .admin-login-left {
+        padding: 28px 24px;
+      }
+
+      .admin-login-info h1 {
+        font-size: 36px;
+      }
+
+      .admin-login-card {
+        padding: 24px;
+      }
     }
   </style>
 </head>
 
 <body>
-  <div class="login-box">
-    <div class="logo">
-      <h1>Smart<span>Apart</span></h1>
-      <p>Admin Login Panel</p>
-    </div>
 
-    <div id="loginMessage" class="message"></div>
+  <main class="admin-login-page">
 
-    <form id="loginForm">
-      <div class="form-group">
-        <label for="email">Email i adminit</label>
-        <input type="email" id="email" placeholder="Shkruaj emailin" required />
+    <!-- LEFT SIDE -->
+    <section class="admin-login-left">
+      <div class="admin-login-overlay"></div>
+
+      <div class="admin-login-brand">
+        <div class="site-brand-box">🏢</div>
+        <span class="site-brand-text">Smart<em>Apart</em></span>
       </div>
 
-      <div class="form-group">
-        <label for="password">Fjalëkalimi</label>
-        <input type="password" id="password" placeholder="Shkruaj fjalëkalimin" required />
+      <div class="admin-login-info">
+        <span class="eyebrow">Admin Access</span>
+
+        <h1>Manage Apartments with <em>Confidence</em></h1>
+
+        <p>
+          The admin panel is used to manage apartment listings, update apartment data,
+          delete unavailable listings and keep the public apartment page updated.
+        </p>
+
+        <div class="admin-login-features">
+          <div>🏠 Add new apartments to the system</div>
+          <div>✏️ Edit apartment information</div>
+          <div>🗑 Delete unavailable apartments</div>
+          <div>🌐 Public page updates from admin data</div>
+        </div>
       </div>
+    </section>
 
-      <button type="submit" class="login-btn">Hyr në Dashboard</button>
-    </form>
+    <!-- RIGHT SIDE -->
+    <section class="admin-login-right">
+      <div class="admin-login-card">
 
-    <div class="back-link">
-      <a href="index.html">← Kthehu te faqja kryesore</a>
-    </div>
-  </div>
+        <a href="index.html" class="admin-login-back">← Back to Home</a>
 
-  <script>
-    const loginForm = document.getElementById("loginForm");
-    const loginMessage = document.getElementById("loginMessage");
+        <div class="admin-login-header">
+          <span class="section-eyebrow">Secure Login</span>
+          <h2>Welcome Back</h2>
+          <p>Please enter your admin credentials to continue to the dashboard.</p>
+        </div>
 
-    const ADMIN_EMAIL = "tringa.hyseni@umib.net";
-    const ADMIN_PASSWORD = "12345678";
+        <form id="loginForm" class="admin-login-form">
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="Enter admin email"
+              autocomplete="email"
+              required
+            />
+          </div>
 
-    function showMessage(text, type) {
-      loginMessage.textContent = text;
-      loginMessage.className = "message " + type;
-    }
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="Enter password"
+              autocomplete="current-password"
+              required
+            />
+          </div>
 
-    loginForm.addEventListener("submit", function (event) {
-      event.preventDefault();
+          <button type="submit" class="admin-login-btn">
+            Login to Dashboard
+          </button>
 
-      const email = document.getElementById("email").value.trim();
-      const password = document.getElementById("password").value.trim();
+          <div id="loginMessage" class="admin-login-message"></div>
+        </form>
 
-      if (email === ADMIN_EMAIL && password === ADMIN_PASSWORD) {
-        localStorage.setItem("smartapart_admin_logged_in", "true");
+        <div class="admin-login-demo-box">
+          <h4>Admin Panel Purpose</h4>
+          <p>
+            <strong>Dashboard:</strong> manage apartments from one place.
+          </p>
+          <p>
+            <strong>Connection:</strong> apartments added by admin should also appear on the public apartment page.
+          </p>
+        </div>
 
-        showMessage("Hyrja u krye me sukses. Duke kaluar te dashboard...", "success");
+        <p class="admin-login-small-note">
+          This page protects the dashboard so only the administrator can manage apartment data.
+        </p>
 
-        setTimeout(function () {
-          window.location.href = "admin.html";
-        }, 800);
-      } else {
-        showMessage("Email ose fjalëkalim i gabuar!", "error");
-      }
-    });
-  </script>
-  <script>
-  document.addEventListener("DOMContentLoaded", function () {
-    const menuButtons = document.querySelectorAll(
-      ".menu-btn, .hamburger, .hamburger-btn, .mobile-menu-btn, #menuBtn, #hamburgerBtn"
-    );
+      </div>
+    </section>
 
-    const menus = document.querySelectorAll(
-      ".mobile-menu, .nav-menu, .nav-links, .sidebar-menu, #mobileMenu, #navMenu"
-    );
+  </main>
 
-    const menuLinks = document.querySelectorAll(
-      ".mobile-menu a, .nav-menu a, .nav-links a, .sidebar-menu a, #mobileMenu a, #navMenu a"
-    );
-
-    function openMenu() {
-      menus.forEach(function (menu) {
-        menu.classList.add("active");
-        menu.classList.add("open");
-        menu.classList.add("show");
-      });
-
-      document.body.classList.add("menu-open");
-    }
-
-    function closeMenu() {
-      menus.forEach(function (menu) {
-        menu.classList.remove("active");
-        menu.classList.remove("open");
-        menu.classList.remove("show");
-      });
-
-      document.body.classList.remove("menu-open");
-    }
-
-    menuButtons.forEach(function (button) {
-      button.addEventListener("click", function (event) {
-        event.stopPropagation();
-
-        let isOpen = false;
-
-        menus.forEach(function (menu) {
-          if (
-            menu.classList.contains("active") ||
-            menu.classList.contains("open") ||
-            menu.classList.contains("show")
-          ) {
-            isOpen = true;
-          }
-        });
-
-        if (isOpen) {
-          closeMenu();
-        } else {
-          openMenu();
-        }
-      });
-    });
-
-    menuLinks.forEach(function (link) {
-      link.addEventListener("click", function () {
-        closeMenu();
-      });
-    });
-
-    document.addEventListener("click", function (event) {
-      let clickedInsideMenu = false;
-      let clickedMenuButton = false;
-
-      menus.forEach(function (menu) {
-        if (menu.contains(event.target)) {
-          clickedInsideMenu = true;
-        }
-      });
-
-      menuButtons.forEach(function (button) {
-        if (button.contains(event.target)) {
-          clickedMenuButton = true;
-        }
-      });
-
-      if (!clickedInsideMenu && !clickedMenuButton) {
-        closeMenu();
-      }
-    });
-
-    document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape") {
-        closeMenu();
-      }
-    });
-  });
-</script>
+  <script src="js/admin-login.js"></script>
 </body>
 </html>

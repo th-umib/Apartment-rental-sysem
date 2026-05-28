@@ -1,234 +1,30 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SmartApart | Apartments</title>
-  <link rel="stylesheet" href="./css/style.css" />
-
-  <style>
-    .apartments-page {
-      background: #f5f8fc;
-      padding: 70px 8%;
-    }
-
-    .apartments-intro {
-      text-align: center;
-      max-width: 850px;
-      margin: 0 auto 40px;
-    }
-
-    .apartments-intro span {
-      color: #1997ce;
-      font-weight: 800;
-      letter-spacing: 6px;
-      text-transform: uppercase;
-      font-size: 13px;
-    }
-
-    .apartments-intro h1 {
-      color: #17233c;
-      font-size: 44px;
-      margin: 14px 0 14px;
-      letter-spacing: 1px;
-    }
-
-    .apartments-intro p {
-      color: #50627d;
-      font-size: 18px;
-      line-height: 1.7;
-    }
-
-    .filter-card {
-      background: #ffffff;
-      border: 1px solid #dce7f2;
-      border-radius: 24px;
-      padding: 32px;
-      margin: 0 auto 55px;
-      max-width: 1150px;
-      box-shadow: 0 18px 45px rgba(15, 35, 70, 0.08);
-    }
-
-    .filter-grid {
-      display: grid;
-      grid-template-columns: 1.3fr 1fr 1fr;
-      gap: 22px;
-    }
-
-    .filter-field label {
-      display: block;
-      color: #17233c;
-      font-weight: 800;
-      margin-bottom: 10px;
-      font-size: 15px;
-    }
-
-    .filter-field input,
-    .filter-field select {
-      width: 100%;
-      height: 55px;
-      border: 1px solid #dce7f2;
-      border-radius: 14px;
-      padding: 0 16px;
-      font-size: 15px;
-      color: #17233c;
-      background: #ffffff;
-      outline: none;
-    }
-
-    .filter-field input:focus,
-    .filter-field select:focus {
-      border-color: #1997ce;
-      box-shadow: 0 0 0 4px rgba(25, 151, 206, 0.12);
-    }
-
-    .filter-actions {
-      display: flex;
-      gap: 14px;
-      margin-top: 24px;
-    }
-
-    .primary-btn,
-    .secondary-btn {
-      border: none;
-      cursor: pointer;
-      text-decoration: none;
-      font-weight: 800;
-      border-radius: 14px;
-      padding: 15px 30px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 15px;
-    }
-
-    .primary-btn {
-      background: #0a1f55;
-      color: #ffffff;
-      box-shadow: 0 12px 28px rgba(10, 31, 85, 0.18);
-    }
-
-    .secondary-btn {
-      background: #ffffff;
-      color: #0a1f55;
-      border: 1px solid #c9d8ea;
-    }
-
-    .section-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 25px;
-      margin-bottom: 30px;
-    }
-
-    .section-header h2 {
-      color: #17233c;
-      font-size: 40px;
-      margin-bottom: 8px;
-    }
-
-    .section-header p {
-      color: #50627d;
-      font-size: 17px;
-    }
-
-    #apartments-list,
-    .apartments-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 26px;
-    }
-
-    .apartment-card {
-      background: #ffffff;
-      border: 1px solid #dce7f2;
-      border-radius: 24px;
-      padding: 30px;
-      box-shadow: 0 18px 45px rgba(15, 35, 70, 0.08);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .apartment-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 24px 55px rgba(15, 35, 70, 0.14);
-    }
-
-    .apartment-content h3 {
-      color: #17233c;
-      font-size: 23px;
-      margin-bottom: 14px;
-    }
-
-    .apartment-content p {
-      color: #50627d;
-      line-height: 1.7;
-      margin-bottom: 14px;
-    }
-
-    .apartment-meta {
-      display: grid;
-      gap: 9px;
-      margin: 18px 0 22px;
-    }
-
-    .apartment-meta span {
-      color: #50627d;
-      line-height: 1.5;
-    }
-
-    .apartment-meta strong {
-      color: #17233c;
-    }
-
-    @media (max-width: 1000px) {
-      .filter-grid,
-      #apartments-list,
-      .apartments-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .section-header {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-    }
-
-    @media (max-width: 700px) {
-      .apartments-page {
-        padding: 45px 6%;
-      }
-
-      .apartments-intro h1 {
-        font-size: 32px;
-      }
-
-      .filter-grid,
-      #apartments-list,
-      .apartments-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .filter-actions {
-        flex-direction: column;
-      }
-
-      .primary-btn,
-      .secondary-btn {
-        width: 100%;
-      }
-    }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
-
 <body>
-  <header class="site-header">
+
+  <!-- TOP MESSAGE BOX -->
+  <div class="top-message-box" id="topMsg"></div>
+
+  <!-- ======= HEADER ======= -->
+  <header class="site-header" id="siteHeader">
     <a href="index.html" class="site-brand">
       <div class="site-brand-box">🏢</div>
-      <span class="site-brand-text">SmartApart</span>
+      <span class="site-brand-text">Smart<em>Apart</em></span>
     </a>
 
-    <nav class="site-nav">
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="site-nav" id="siteNav">
       <a href="index.html" class="site-nav-btn">Home</a>
       <a href="apartments.html" class="site-nav-btn active">Apartments</a>
       <a href="map.html" class="site-nav-btn">Map</a>
@@ -238,205 +34,355 @@
       <a href="about.html" class="site-nav-btn">About</a>
       <a href="bookings.html" class="site-nav-btn">Bookings</a>
       <a href="inquiries.html" class="site-nav-btn">Inquiries</a>
-      <a href="admin-login.html" class="site-nav-btn">Admin</a>
+      <a href="admin-login.html" class="site-nav-btn admin-btn">Admin</a>
     </nav>
   </header>
 
-  <main>
-    <section class="apartments-page">
-      <div class="apartments-intro">
-        <span>Available Apartments</span>
-        <h1>Browse Apartment Listings</h1>
-        <p>
-          Explore available apartments, compare locations and prices, and choose
-          the home that best fits your needs.
-        </p>
+  <!-- ======= PAGE HERO ======= -->
+  <section class="page-hero">
+    <div class="container">
+      <div class="eyebrow">Browse Listings</div>
+      <h1>Available <em style="color:#7eb8ff;font-style:italic">Apartments</em></h1>
+      <p>Explore our curated selection of verified apartments across Kosovo and the Balkans.</p>
+    </div>
+  </section>
+
+  <!-- ======= FILTER BAR ======= -->
+  <section style="background:#fff; border-bottom:1px solid var(--gray-200); padding:22px 0;">
+    <div class="container">
+      <div class="apt-filters">
+        <div class="apt-filter-field">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input type="text" id="filterSearch" placeholder="City or keyword…" oninput="applyFilters()">
+        </div>
+        <select id="filterStatus" onchange="applyFilters()">
+          <option value="">All Status</option>
+          <option value="available">Available</option>
+          <option value="unavailable">Unavailable</option>
+        </select>
+        <select id="filterCity" onchange="applyFilters()">
+          <option value="">All Cities</option>
+        </select>
+        <select id="filterPrice" onchange="applyFilters()">
+          <option value="">Any Price</option>
+          <option value="300">Up to €300</option>
+          <option value="500">Up to €500</option>
+          <option value="800">Up to €800</option>
+          <option value="1200">Up to €1,200</option>
+        </select>
+        <button class="apt-filter-reset" onclick="resetFilters()">Reset</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= APARTMENTS GRID ======= -->
+  <section style="padding:50px 0 80px; background:var(--off-white);">
+    <div class="container">
+      <div class="apt-results-bar">
+        <span id="resultsCount" class="apt-results-count">Loading…</span>
+        <select id="sortBy" onchange="applyFilters()">
+          <option value="default">Sort: Default</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="name">Name A–Z</option>
+        </select>
       </div>
 
-      <div class="filter-card">
-        <div class="filter-grid">
-          <div class="filter-field">
-            <label for="search-input">Search</label>
-            <input
-              type="text"
-              id="search-input"
-              placeholder="Search by apartment name, city, or address"
-            />
-          </div>
-
-          <div class="filter-field">
-            <label for="city-filter">City</label>
-            <select id="city-filter">
-              <option value="">All cities</option>
-              <option value="Mitrovica">Mitrovica</option>
-              <option value="Prishtina">Prishtina</option>
-              <option value="Peja">Peja</option>
-              <option value="Prizren">Prizren</option>
-              <option value="Vushtrri">Vushtrri</option>
-            </select>
-          </div>
-
-          <div class="filter-field">
-            <label for="price-filter">Maximum Price</label>
-            <select id="price-filter">
-              <option value="">Any price</option>
-              <option value="250">Up to €250</option>
-              <option value="350">Up to €350</option>
-              <option value="500">Up to €500</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="filter-actions">
-          <button type="button" class="primary-btn" id="search-btn">Search</button>
-          <button type="button" class="secondary-btn" id="reset-btn">Reset</button>
-        </div>
+      <div id="apartment-list">
+        <!-- Cards rendered by JS -->
       </div>
+    </div>
+  </section>
 
-      <div class="section-header">
-        <div>
-          <h2>Apartment Listings</h2>
-          <p>
-            Review available apartment options and continue with a booking or inquiry
-            when you find the right place.
-          </p>
-        </div>
-      </div>
-
-      <div id="apartments-list" class="apartments-grid"></div>
-    </section>
-  </main>
-
+  <!-- ======= FOOTER ======= -->
   <footer class="site-footer">
-    <div class="footer-grid">
-      <div>
-        <div class="footer-logo">🏢</div>
-        <h3>SmartApart</h3>
-        <p>
-          Modern apartment management platform for Mitrovica. Find your perfect
-          home with ease and confidence.
-        </p>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col footer-brand-col">
+          <div class="site-brand footer-brand" style="margin-bottom:16px">
+            <div class="site-brand-box">🏢</div>
+            <span class="site-brand-text">Smart<em>Apart</em></span>
+          </div>
+          <p>Kosovo's most trusted apartment rental platform.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="apartments.html">Apartments</a></li>
+            <li><a href="map.html">Map View</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="bookings.html">Bookings</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="agents.html">Agents</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="inquiries.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+          </ul>
+        </div>
       </div>
-
-      <div>
-        <h3>Quick Links</h3>
-        <a href="apartments.html">Browse Apartments</a>
-        <a href="about.html">About Us</a>
-        <a href="inquiries.html">Inquiries</a>
-        <a href="bookings.html">Bookings</a>
-      </div>
-
-      <div>
-        <h3>Contact Info</h3>
-        <p>Rruga Mbretëresha Teutë, Mitrovicë</p>
-        <p>40000, Kosovo</p>
-        <p>+383 44 123 456</p>
-        <p>info@smartapart.com</p>
-      </div>
-
-      <div>
-        <h3>Stay Updated</h3>
-        <p>Get notified about new apartment listings.</p>
-        <form class="footer-form">
-          <input type="email" placeholder="Your email" />
-          <button type="button">→</button>
-        </form>
+      <div class="footer-bottom">
+        <p>© 2026 SmartApart. All rights reserved.</p>
+        <p>Built with ❤ in Kosovo</p>
       </div>
     </div>
   </footer>
 
-  <script src="./js/apartments.js"></script>
+  <!-- ======= INLINE STYLES FOR APARTMENTS PAGE ======= -->
+  <style>
+    .apt-filters {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .apt-filter-field {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--gray-100);
+      border: 1.5px solid var(--gray-200);
+      border-radius: var(--radius-sm);
+      padding: 0 14px;
+      flex: 1;
+      min-width: 200px;
+      color: var(--gray-400);
+      transition: var(--transition);
+    }
+
+    .apt-filter-field:focus-within {
+      border-color: var(--blue);
+      background: #fff;
+    }
+
+    .apt-filter-field input {
+      border: none;
+      outline: none;
+      background: transparent;
+      padding: 13px 0;
+      font-size: 14px;
+      color: var(--gray-800);
+      width: 100%;
+    }
+
+    .apt-filters select {
+      padding: 13px 16px;
+      border: 1.5px solid var(--gray-200);
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--gray-600);
+      background: var(--gray-100);
+      cursor: pointer;
+      outline: none;
+      transition: var(--transition);
+      font-family: var(--font-body);
+    }
+
+    .apt-filters select:focus {
+      border-color: var(--blue);
+      background: #fff;
+    }
+
+    .apt-filter-reset {
+      padding: 13px 22px;
+      background: transparent;
+      border: 1.5px solid var(--gray-200);
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--gray-600);
+      cursor: pointer;
+      transition: var(--transition);
+      font-family: var(--font-body);
+      white-space: nowrap;
+    }
+
+    .apt-filter-reset:hover {
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    .apt-results-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .apt-results-count {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--gray-400);
+    }
+
+    .apt-results-bar select {
+      padding: 10px 16px;
+      border: 1.5px solid var(--gray-200);
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--gray-600);
+      background: #fff;
+      cursor: pointer;
+      outline: none;
+      font-family: var(--font-body);
+    }
+  </style>
+
+  <!-- ======= SCRIPTS ======= -->
   <script>
-  document.addEventListener("DOMContentLoaded", function () {
-    const menuButtons = document.querySelectorAll(
-      ".menu-btn, .hamburger, .hamburger-btn, .mobile-menu-btn, #menuBtn, #hamburgerBtn"
-    );
+    // ---- HEADER SCROLL ----
+    const header = document.getElementById('siteHeader');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 60);
+    });
 
-    const menus = document.querySelectorAll(
-      ".mobile-menu, .nav-menu, .nav-links, .sidebar-menu, #mobileMenu, #navMenu"
-    );
+    // ---- HAMBURGER ----
+    const ham = document.getElementById('hamburger');
+    const nav = document.getElementById('siteNav');
+    ham.addEventListener('click', () => {
+      ham.classList.toggle('open');
+      nav.classList.toggle('open');
+      document.body.classList.toggle('menu-open');
+    });
 
-    const menuLinks = document.querySelectorAll(
-      ".mobile-menu a, .nav-menu a, .nav-links a, .sidebar-menu a, #mobileMenu a, #navMenu a"
-    );
+    // ---- DEMO DATA (replace with your JS fetch from backend) ----
+    const apartments = [
+      { id:1, name:"Executive Suite", city:"Pristina", address:"Str. Nëna Terezë 12", price:750, rooms:2, sqm:85, status:"available", type:"Apartment", desc:"Fully furnished modern apartment in the heart of Pristina. Floor-to-ceiling windows, premium appliances." },
+      { id:2, name:"Studio Urban", city:"Prizren", address:"Str. Luan Haradinaj 4", price:320, rooms:1, sqm:42, status:"available", type:"Studio", desc:"Cozy studio with old-town charm. Exposed brick, high ceilings, 5 min from the castle." },
+      { id:3, name:"Penthouse Sky", city:"Pristina", address:"Bulevardi Bill Clinton", price:1200, rooms:3, sqm:140, status:"available", type:"Penthouse", desc:"Stunning rooftop penthouse with panoramic city views. Private terrace, concierge service included." },
+      { id:4, name:"Family Retreat", city:"Peja", address:"Str. Hamdi Berisha 8", price:480, rooms:3, sqm:110, status:"available", type:"Apartment", desc:"Spacious family apartment near the mountains. Balcony, parking, peaceful neighborhood." },
+      { id:5, name:"Modern Loft", city:"Gjilan", address:"Str. Fehmi Agani 22", price:390, rooms:2, sqm:70, status:"unavailable", type:"Loft", desc:"Industrial-chic loft with open-plan living. Perfect for professionals and couples." },
+      { id:6, name:"Classic Flat", city:"Gjakova", address:"Str. Çarshia e Vjetër 3", price:290, rooms:2, sqm:65, status:"available", type:"Apartment", desc:"Well-maintained apartment steps from the historic bazaar. Ideal location, great value." },
+      { id:7, name:"City Center Studio", city:"Ferizaj", address:"Str. Adem Jashari 11", price:260, rooms:1, sqm:38, status:"available", type:"Studio", desc:"Compact and modern studio ideal for students or young professionals in the city center." },
+      { id:8, name:"Riverside Home", city:"Mitrovica", address:"Str. Ukshin Hoti 7", price:410, rooms:3, sqm:95, status:"available", type:"Apartment", desc:"Bright 3-room apartment near the river. Recently renovated with modern finishes." },
+      { id:9, name:"Mountain View Flat", city:"Peja", address:"Str. Bajram Curri 5", price:350, rooms:2, sqm:72, status:"unavailable", type:"Apartment", desc:"Panoramic mountain views, cozy interior, ideal for nature lovers and outdoor enthusiasts." },
+    ];
 
-    function openMenu() {
-      menus.forEach(function (menu) {
-        menu.classList.add("active");
-        menu.classList.add("open");
-        menu.classList.add("show");
+    let filtered = [...apartments];
+
+    // ---- POPULATE CITY FILTER ----
+    const cities = [...new Set(apartments.map(a => a.city))].sort();
+    const citySelect = document.getElementById('filterCity');
+    cities.forEach(c => {
+      const opt = document.createElement('option');
+      opt.value = c; opt.textContent = c;
+      citySelect.appendChild(opt);
+    });
+
+    // ---- CHECK URL PARAMS ----
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('q')) document.getElementById('filterSearch').value = urlParams.get('q');
+    if (urlParams.get('budget')) document.getElementById('filterPrice').value = urlParams.get('budget');
+
+    // ---- APPLY FILTERS ----
+    function applyFilters() {
+      const search = document.getElementById('filterSearch').value.toLowerCase();
+      const status = document.getElementById('filterStatus').value;
+      const city   = document.getElementById('filterCity').value;
+      const price  = document.getElementById('filterPrice').value;
+      const sort   = document.getElementById('sortBy').value;
+
+      filtered = apartments.filter(a => {
+        const matchSearch = !search || a.name.toLowerCase().includes(search) || a.city.toLowerCase().includes(search) || a.address.toLowerCase().includes(search) || a.desc.toLowerCase().includes(search);
+        const matchStatus = !status || a.status === status;
+        const matchCity   = !city   || a.city === city;
+        const matchPrice  = !price  || a.price <= +price;
+        return matchSearch && matchStatus && matchCity && matchPrice;
       });
 
-      document.body.classList.add("menu-open");
+      if (sort === 'price-asc')  filtered.sort((a,b) => a.price - b.price);
+      if (sort === 'price-desc') filtered.sort((a,b) => b.price - a.price);
+      if (sort === 'name')       filtered.sort((a,b) => a.name.localeCompare(b.name));
+
+      renderCards();
     }
 
-    function closeMenu() {
-      menus.forEach(function (menu) {
-        menu.classList.remove("active");
-        menu.classList.remove("open");
-        menu.classList.remove("show");
-      });
-
-      document.body.classList.remove("menu-open");
+    // ---- RESET FILTERS ----
+    function resetFilters() {
+      document.getElementById('filterSearch').value = '';
+      document.getElementById('filterStatus').value = '';
+      document.getElementById('filterCity').value = '';
+      document.getElementById('filterPrice').value = '';
+      document.getElementById('sortBy').value = 'default';
+      applyFilters();
     }
 
-    menuButtons.forEach(function (button) {
-      button.addEventListener("click", function (event) {
-        event.stopPropagation();
+    // ---- RENDER CARDS ----
+    const imgs = [
+      "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=800&q=80",
+    ];
 
-        let isOpen = false;
+    function renderCards() {
+      const list = document.getElementById('apartment-list');
+      const count = document.getElementById('resultsCount');
+      count.textContent = `${filtered.length} apartment${filtered.length !== 1 ? 's' : ''} found`;
 
-        menus.forEach(function (menu) {
-          if (
-            menu.classList.contains("active") ||
-            menu.classList.contains("open") ||
-            menu.classList.contains("show")
-          ) {
-            isOpen = true;
-          }
-        });
-
-        if (isOpen) {
-          closeMenu();
-        } else {
-          openMenu();
-        }
-      });
-    });
-
-    menuLinks.forEach(function (link) {
-      link.addEventListener("click", function () {
-        closeMenu();
-      });
-    });
-
-    document.addEventListener("click", function (event) {
-      let clickedInsideMenu = false;
-      let clickedMenuButton = false;
-
-      menus.forEach(function (menu) {
-        if (menu.contains(event.target)) {
-          clickedInsideMenu = true;
-        }
-      });
-
-      menuButtons.forEach(function (button) {
-        if (button.contains(event.target)) {
-          clickedMenuButton = true;
-        }
-      });
-
-      if (!clickedInsideMenu && !clickedMenuButton) {
-        closeMenu();
+      if (filtered.length === 0) {
+        list.innerHTML = `
+          <div class="public-empty-state">
+            <h3>No Apartments Found</h3>
+            <p>Try adjusting your filters or search term.</p>
+          </div>`;
+        return;
       }
-    });
 
-    document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape") {
-        closeMenu();
-      }
-    });
-  });
-</script>
+      list.innerHTML = filtered.map((a, i) => `
+        <div class="public-apartment-card">
+          <div class="feat-card-img" style="height:200px;background-image:url('${imgs[i % imgs.length]}');position:relative;">
+            <span class="feat-badge ${a.status}">${a.status === 'available' ? '✓ Available' : '✗ Unavailable'}</span>
+            <span class="feat-price">€${a.price}/mo</span>
+          </div>
+          <div class="public-apartment-top" style="padding-top:18px">
+            <span class="public-apartment-badge ${a.status}">${a.type}</span>
+          </div>
+          <h3 style="padding:0 22px 0;font-family:var(--font-display);font-size:21px;color:var(--navy);font-weight:700">${a.name}</h3>
+          <div class="public-apartment-info">
+            <p>📍 <strong>${a.city}</strong> — ${a.address}</p>
+            <p>🛏 <strong>${a.rooms}</strong> bedroom${a.rooms>1?'s':''} &nbsp;·&nbsp; 📐 <strong>${a.sqm} m²</strong></p>
+          </div>
+          <p class="public-apartment-desc">${a.desc}</p>
+          <div class="public-apartment-actions">
+            <a href="inquiries.html?id=${a.id}" class="btn btn-primary-sm" style="flex:1;justify-content:center;padding:12px">Inquire</a>
+            <a href="bookings.html?id=${a.id}" class="btn btn-outline-sm" style="flex:1;justify-content:center;padding:12px">Book Viewing</a>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ---- MESSAGE BOX ----
+    function showMsg(text, type='success') {
+      const box = document.getElementById('topMsg');
+      box.textContent = text;
+      box.className = `top-message-box show ${type}`;
+      setTimeout(() => { box.className = 'top-message-box'; }, 4000);
+    }
+
+    // ---- INIT ----
+    applyFilters();
+  </script>
+
+  <!-- Your existing JS file (keep it if it fetches from backend) -->
+  <!-- <script src="js/apartments.js"></script> -->
+
 </body>
 </html>

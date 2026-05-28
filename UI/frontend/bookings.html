@@ -4,193 +4,436 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SmartApart | Bookings</title>
-  <link rel="icon" href="./assets/favicon.png?v=3" type="image/png" />
-  <link rel="shortcut icon" href="./assets/favicon.png?v=3" type="image/png" />
-  <link rel="stylesheet" href="./css/style.css" />
-</head>
-<body>
-<header class="site-header">
-  <a href="index.html" class="site-brand">
-    <div class="site-brand-box">🏢</div>
-    <span class="site-brand-text">SmartApart</span>
-  </a>
 
-  <nav class="site-nav">
-  <a href="/" class="site-nav-btn">Home</a>
-  <a href="/apartments" class="site-nav-btn">Apartments</a>
-  <a href="/map" class="site-nav-btn">Map</a>
-  <a href="/agents" class="site-nav-btn">Agents</a>
-  <a href="/pricing" class="site-nav-btn">Pricing</a>
-  <a href="/blog" class="site-nav-btn">Blog</a>
-  <a href="/about" class="site-nav-btn">About</a>
-  <a href="/bookings" class="site-nav-btn active">Bookings</a>
-  <a href="/inquiries" class="site-nav-btn">Inquiries</a>
-  <a href="admin-login.html" class="site-nav-btn">Admin</a>
-</nav>
-</header>
-  <section class="page-hero small-hero">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+
+  <style>
+    .bookings-section {
+      padding: 80px 0;
+      background: var(--off-white);
+    }
+
+    .booking-intro-card {
+      width: 88%;
+      max-width: 1260px;
+      margin: 0 auto 34px;
+      background: #fff;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-xl);
+      padding: 42px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .booking-intro-card h2 {
+      font-family: var(--font-display);
+      font-size: 38px;
+      color: var(--navy);
+      margin-bottom: 14px;
+      line-height: 1.15;
+    }
+
+    .booking-intro-card p {
+      color: var(--gray-600);
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    .booking-steps {
+      display: grid;
+      gap: 12px;
+    }
+
+    .booking-steps div {
+      background: var(--gray-100);
+      border: 1px solid var(--gray-200);
+      padding: 15px 18px;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      color: var(--gray-800);
+    }
+
+    .booking-card h3 {
+      font-family: var(--font-display);
+      font-size: 22px;
+      color: var(--navy);
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .booking-card p {
+      color: var(--gray-600);
+      font-size: 14px;
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+
+    .booking-card .booking-icon {
+      width: 62px;
+      height: 62px;
+      border-radius: 18px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      margin-bottom: 18px;
+    }
+
+    .booking-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    .booking-status-section {
+      padding: 0 0 80px;
+      background: var(--off-white);
+    }
+
+    .booking-status-box {
+      width: 88%;
+      max-width: 1260px;
+      margin: 0 auto;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      border-radius: var(--radius-xl);
+      padding: 44px;
+      box-shadow: var(--shadow-lg);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .booking-status-box::before {
+      content: "";
+      position: absolute;
+      top: -80px;
+      right: -80px;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(26,110,245,0.35), transparent 70%);
+      border-radius: 50%;
+    }
+
+    .booking-status {
+      position: relative;
+      z-index: 1;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      text-align: center;
+      backdrop-filter: blur(8px);
+    }
+
+    .booking-status h3 {
+      font-family: var(--font-display);
+      color: #fff;
+      font-size: 30px;
+      margin-bottom: 6px;
+    }
+
+    .booking-status p {
+      color: rgba(200,218,255,0.78);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    @media (max-width: 1000px) {
+      .booking-intro-card {
+        grid-template-columns: 1fr;
+      }
+
+      .booking-status-box {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .booking-status-box {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="top-message-box" id="topMsg"></div>
+
+  <!-- ======= HEADER ======= -->
+  <header class="site-header" id="siteHeader">
+    <a href="index.html" class="site-brand">
+      <div class="site-brand-box">🏢</div>
+      <span class="site-brand-text">Smart<em>Apart</em></span>
+    </a>
+
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="site-nav" id="siteNav">
+      <a href="index.html" class="site-nav-btn">Home</a>
+      <a href="apartments.html" class="site-nav-btn">Apartments</a>
+      <a href="map.html" class="site-nav-btn">Map</a>
+      <a href="agents.html" class="site-nav-btn">Agents</a>
+      <a href="pricing.html" class="site-nav-btn">Pricing</a>
+      <a href="blog.html" class="site-nav-btn">Blog</a>
+      <a href="about.html" class="site-nav-btn">About</a>
+      <a href="bookings.html" class="site-nav-btn active">Bookings</a>
+      <a href="inquiries.html" class="site-nav-btn">Inquiries</a>
+      <a href="admin-login.html" class="site-nav-btn admin-btn">Admin</a>
+    </nav>
+  </header>
+
+  <!-- ======= PAGE HERO ======= -->
+  <section class="page-hero">
     <div class="container">
-      <span class="section-tag">BOOKINGS</span>
-      <h1>Manage Apartment Bookings</h1>
+      <span class="eyebrow">Apartment Bookings</span>
+      <h1>Book a Viewing or Request <em>More Information</em></h1>
       <p>
-        Review visit requests, track booking status, and manage reservations
-        for your apartment rental platform.
+        This section explains how apartment bookings work in SmartApart.
+        Users can choose an apartment, contact the team and request a viewing or more details.
       </p>
     </div>
   </section>
 
-  <main class="section">
-    <div class="container">
-      <section class="section-listings">
-        <div class="section-row">
-          <h2>Booking Requests</h2>
-          <span class="list-note">Review and update all apartment bookings</span>
-        </div>
-
-        <div id="booking-list" class="apartment-list apartment-grid-modern"></div>
-      </section>
-    </div>
-  </main>
-
-  <footer class="footer">
-    <div class="container footer-grid">
+  <!-- ======= BOOKINGS INTRO ======= -->
+  <section class="bookings-section">
+    <div class="booking-intro-card">
       <div>
-        <div class="logo footer-logo">
-          <div class="logo-box">🏢</div>
-          <span>SmartApart</span>
-        </div>
+        <h2>How Bookings Work</h2>
         <p>
-          Modern apartment management platform for Mitrovica.
-          Manage apartment bookings with confidence and ease.
+          Users can browse available apartments, compare price and location, then continue by sending
+          a booking inquiry. The inquiry helps the team understand which apartment the user is interested in,
+          the preferred city, budget and possible viewing time.
         </p>
+
+        <div class="booking-actions">
+          <a href="apartments.html" class="btn btn-primary">Browse Apartments</a>
+          <a href="inquiries.html" class="btn btn-outline-dark">Send Booking Inquiry</a>
+        </div>
       </div>
 
-      <div>
-        <h4>Quick Links</h4>
-        <ul>
-          <li><a href="apartments.html">Browse Apartments</a></li>
-          <li><a href="bookings.html">Bookings</a></li>
-          <li><a href="contact.html">Inquiries</a></li>
-          <li><a href="about.html">About Us</a></li>
-        </ul>
-      </div>
-
-      <div>
-        <h4>Contact Info</h4>
-        <p>Rruga Mbretëresha Teutë, Mitrovicë 40000, Kosovo</p>
-        <p>+383 44 123 456</p>
-        <p>info@smartapart.com</p>
-        <p>Mon–Fri: 09:00–17:00</p>
-      </div>
-
-      <div>
-        <h4>Stay Updated</h4>
-        <p>Get notified about new apartment activity.</p>
-        <form class="newsletter-form">
-          <input type="email" placeholder="Your email" />
-          <button type="submit" class="btn btn-primary">→</button>
-        </form>
+      <div class="booking-steps">
+        <div>1. Browse apartment listings</div>
+        <div>2. Choose a city and price range</div>
+        <div>3. Send a booking inquiry</div>
+        <div>4. Wait for agent confirmation</div>
       </div>
     </div>
 
-    <div class="container footer-bottom">
-      <p>© 2026 Smart Apartment Management System. All rights reserved.</p>
-      <p>Tringa Hyseni — University of Mitrovica "Isa Boletini"</p>
+    <div class="booking-list">
+
+      <div class="booking-card">
+        <div class="booking-icon">🔍</div>
+        <h3>Find an Apartment</h3>
+        <p>
+          The user first checks available apartments, location details and rental price before making a decision.
+        </p>
+        <a href="apartments.html" class="btn btn-primary-sm">View Apartments</a>
+      </div>
+
+      <div class="booking-card">
+        <div class="booking-icon">📅</div>
+        <h3>Request a Viewing</h3>
+        <p>
+          After choosing an apartment, the user can request a viewing or ask about apartment availability.
+        </p>
+        <a href="inquiries.html?type=viewing" class="btn btn-primary-sm">Request Viewing</a>
+      </div>
+
+      <div class="booking-card">
+        <div class="booking-icon">💬</div>
+        <h3>Contact the Team</h3>
+        <p>
+          The inquiry form allows users to send questions about price, location, conditions or booking details.
+        </p>
+        <a href="inquiries.html?type=booking" class="btn btn-primary-sm">Send Inquiry</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======= BOOKING STATUS ======= -->
+  <section class="booking-status-section">
+    <div class="booking-status-box">
+      <div class="booking-status">
+        <h3>Pending</h3>
+        <p>Inquiry has been sent</p>
+      </div>
+
+      <div class="booking-status">
+        <h3>Approved</h3>
+        <p>Agent accepted request</p>
+      </div>
+
+      <div class="booking-status">
+        <h3>Viewing</h3>
+        <p>Apartment visit planned</p>
+      </div>
+
+      <div class="booking-status">
+        <h3>Completed</h3>
+        <p>Booking process finished</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= CTA BANNER ======= -->
+  <section class="section-cta-banner">
+    <div class="container">
+      <div class="cta-banner">
+        <div class="cta-banner-content">
+          <h2>Ready to Start <em>Your Booking?</em></h2>
+          <p>
+            Select an apartment and send us your request. Our team will help you with availability,
+            viewing schedule and next steps.
+          </p>
+
+          <div class="cta-banner-actions">
+            <a href="apartments.html" class="btn btn-primary-lg">Choose Apartment</a>
+            <a href="inquiries.html" class="btn btn-ghost-lg">Send Booking Inquiry</a>
+          </div>
+        </div>
+
+        <div class="cta-banner-visual">
+          <div class="cta-float-card">
+            <div class="cta-float-row">
+              <span class="cta-float-icon">📅</span>
+              <div>
+                <strong>Booking Request</strong>
+                <span>Fast confirmation</span>
+              </div>
+              <em>24h</em>
+            </div>
+          </div>
+
+          <div class="cta-float-card cta-float-card-sm">
+            <div class="cta-float-row">
+              <span class="cta-float-icon">✓</span>
+              <div>
+                <strong>Easy Process</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= FOOTER ======= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col footer-brand-col">
+          <div class="footer-brand">
+            <div class="site-brand-box">🏢</div>
+            <span class="site-brand-text">Smart<em>Apart</em></span>
+          </div>
+
+          <p>Kosovo's most trusted apartment rental platform. Modern homes, transparent pricing, real support.</p>
+
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook">f</a>
+            <a href="#" aria-label="Instagram">in</a>
+            <a href="#" aria-label="Twitter">𝕏</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="apartments.html">Apartments</a></li>
+            <li><a href="map.html">Map View</a></li>
+            <li><a href="pricing.html">Pricing Plans</a></li>
+            <li><a href="bookings.html">Bookings</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="agents.html">Our Agents</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="inquiries.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Cookie Policy</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 SmartApart. All rights reserved.</p>
+        <p>Built with ❤ in Kosovo</p>
+      </div>
     </div>
   </footer>
 
-  <script src="./js/bookings.js"></script>
   <script>
-  document.addEventListener("DOMContentLoaded", function () {
-    const menuButtons = document.querySelectorAll(
-      ".menu-btn, .hamburger, .hamburger-btn, .mobile-menu-btn, #menuBtn, #hamburgerBtn"
-    );
+    // ---- HEADER SCROLL ----
+    const header = document.getElementById("siteHeader");
 
-    const menus = document.querySelectorAll(
-      ".mobile-menu, .nav-menu, .nav-links, .sidebar-menu, #mobileMenu, #navMenu"
-    );
+    window.addEventListener("scroll", () => {
+      header.classList.toggle("scrolled", window.scrollY > 60);
+    });
 
-    const menuLinks = document.querySelectorAll(
-      ".mobile-menu a, .nav-menu a, .nav-links a, .sidebar-menu a, #mobileMenu a, #navMenu a"
-    );
+    // ---- HAMBURGER MENU ----
+    const ham = document.getElementById("hamburger");
+    const nav = document.getElementById("siteNav");
 
-    function openMenu() {
-      menus.forEach(function (menu) {
-        menu.classList.add("active");
-        menu.classList.add("open");
-        menu.classList.add("show");
-      });
+    ham.addEventListener("click", () => {
+      ham.classList.toggle("open");
+      nav.classList.toggle("open");
+      document.body.classList.toggle("menu-open");
+    });
 
-      document.body.classList.add("menu-open");
+    // ---- MESSAGE BOX ----
+    function showMsg(text, type = "success") {
+      const box = document.getElementById("topMsg");
+      box.textContent = text;
+      box.className = `top-message-box show ${type}`;
+
+      setTimeout(() => {
+        box.className = "top-message-box";
+      }, 4000);
     }
 
-    function closeMenu() {
-      menus.forEach(function (menu) {
-        menu.classList.remove("active");
-        menu.classList.remove("open");
-        menu.classList.remove("show");
-      });
-
-      document.body.classList.remove("menu-open");
-    }
-
-    menuButtons.forEach(function (button) {
-      button.addEventListener("click", function (event) {
-        event.stopPropagation();
-
-        let isOpen = false;
-
-        menus.forEach(function (menu) {
-          if (
-            menu.classList.contains("active") ||
-            menu.classList.contains("open") ||
-            menu.classList.contains("show")
-          ) {
-            isOpen = true;
-          }
-        });
-
-        if (isOpen) {
-          closeMenu();
-        } else {
-          openMenu();
+    // ---- REVEAL ANIMATION ----
+    const revealObs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add("revealed");
+          revealObs.unobserve(e.target);
         }
       });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll(".booking-intro-card, .booking-card, .booking-status, .cta-banner").forEach(el => {
+      el.classList.add("reveal-item");
+      revealObs.observe(el);
     });
+  </script>
 
-    menuLinks.forEach(function (link) {
-      link.addEventListener("click", function () {
-        closeMenu();
-      });
-    });
-
-    document.addEventListener("click", function (event) {
-      let clickedInsideMenu = false;
-      let clickedMenuButton = false;
-
-      menus.forEach(function (menu) {
-        if (menu.contains(event.target)) {
-          clickedInsideMenu = true;
-        }
-      });
-
-      menuButtons.forEach(function (button) {
-        if (button.contains(event.target)) {
-          clickedMenuButton = true;
-        }
-      });
-
-      if (!clickedInsideMenu && !clickedMenuButton) {
-        closeMenu();
-      }
-    });
-
-    document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape") {
-        closeMenu();
-      }
-    });
-  });
-</script>
 </body>
 </html>
